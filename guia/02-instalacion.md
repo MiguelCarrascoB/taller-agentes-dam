@@ -57,9 +57,9 @@ LM Studio descarga y ejecuta modelos **en tu ordenador**. Nada sale de tu máqui
 3. Descarga un modelo (pestaña Discover; <https://lmstudio.ai/docs/app/basics/download-model>) o por terminal (`lms` viene con LM Studio; ábrelo una vez antes; <https://lmstudio.ai/docs/cli>):
 
 ```bash
-lms get qwen/qwen3-coder-30b     # busca y descarga; el modelo debe caber en tu RAM
+lms get zai-org/glm-4.7-flash     # busca y descarga; el modelo debe caber en tu RAM
 lms ls                           # lista lo descargado
-lms load qwen/qwen3-coder-30b    # lo carga en memoria
+lms load zai-org/glm-4.7-flash --context-length 32768   # opencode necesita ≥32k de contexto
 lms server start                 # arranca el servidor local
 ```
 
@@ -70,7 +70,7 @@ lms server start                 # arranca el servidor local
 | Tu RAM | Tamaño razonable | Ejemplos (nombres en LM Studio) |
 |---|---|---|
 | 16 GB | 7-12B, cuantizado a 4 bits | `google/gemma-4-12b-qat` (unos 7 GB) |
-| 32 GB o más | 27-35B | `qwen/qwen3-coder-30b`, `qwen/qwen3.8-27b` |
+| 32 GB o más | 27-35B | `zai-org/glm-4.7-flash` (probado con opencode, carga con `--context-length 32768`) |
 
 Reserva memoria para el sistema y para el contexto: si el ordenador se arrastra, baja de tamaño. Un modelo pequeño se equivoca más y tarda más: úsalo para tareas pequeñas. No hemos medido el tool calling de cada modelo de la tabla: prueba con una tarea sencilla (`lee README.md y resúmelo`) y, si falla en llamar herramientas, cambia de modelo.
 
@@ -84,7 +84,7 @@ Reserva memoria para el sistema y para el contexto: si el ordenador se arrastra,
       "name": "LM Studio",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": { "baseURL": "http://localhost:1234/v1" },
-      "models": { "qwen/qwen3-coder-30b": { "name": "Qwen3 Coder 30B (LM Studio)" } }
+      "models": { "zai-org/glm-4.7-flash": { "name": "GLM 4.7 Flash (LM Studio)" } }
     }
   }
 }
