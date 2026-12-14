@@ -368,7 +368,7 @@ understanding. …</code></pre>
  <div><p>El agente pregunta. Votamos a mano alzada. Yo tecleo la respuesta.</p><p class="dim">Lo básico ya está hecho: salas, unirse por QR, preguntas, respuestas, puntos.</p></div>
  <div class="chips"><span>Nombre y colores</span><span>Cuenta atrás</span><span>Puntos por rapidez</span><span>Bonus por racha</span><span>Mostrar la correcta</span><span>Podio animado</span><span>Sonidos</span></div>
 </div>
-<aside class="notes">Cambia al panel del orquestador y lanza grill-me con "mejorar el quiz en vivo para clase". Lee en voz alta cada pregunta y propón opciones de la lista. Máximo ~6 minutos: si se alarga, corta y haz git reset --hard 01-spec en main (spec ya preparada; no uses checkout: deja HEAD suelto y los scripts exigen estar en main) y dilo abiertamente. Luego to-spec y to-tickets; enseña un ticket en pantalla. Cuando la spec mencione API, JSON o WebSocket, pasa a las diapositivas de concepto.</aside>
+<aside class="notes">Cambia al panel del orquestador y lanza grill-me con "mejorar el quiz en vivo para clase". Lee en voz alta cada pregunta y propón opciones de la lista. Máximo ~6 minutos: si se alarga, corta y haz git reset --hard 01-spec en main (spec ya preparada; tecléalo tú en una terminal, no se lo pidas al agente: tiene denegado reset --hard; no uses checkout: deja HEAD suelto y los scripts exigen estar en main) y dilo abiertamente. Luego to-spec y to-tickets; enseña un ticket en pantalla. Cuando la spec mencione API, JSON o WebSocket, pasa a las diapositivas de concepto.</aside>
 </section>
 <section class="slide k-code" id="s18">
 <p class="kicker">Resultado · to-spec → to-tickets</p>
@@ -442,7 +442,7 @@ understanding. …</code></pre>
   nickname: string; score: number;
   <span class="ok">streak: number</span> }        <span class="dim">// nuevo</span></code></pre>
 </div>
-<aside class="notes">En pantalla: el orquestador edita src/shared/protocol.ts y hace commit en main. Si se atasca: git reset --hard 02-contrato en main (no checkout: los scripts exigen estar en main). endsAt es el instante (ms) en que se cierra la pregunta, el nombre que propone docs/mejoras-posibles.md. Recalca: esto es diseño de software de toda la vida, no algo de la IA. Interfaces primero.</aside>
+<aside class="notes">En pantalla: el orquestador edita src/shared/protocol.ts y hace commit en main. Si se atasca: git reset --hard 02-contrato en main (tecléalo tú en una terminal, no se lo pidas al agente: tiene denegado reset --hard; no checkout: los scripts exigen estar en main). endsAt es el instante (ms) en que se cierra la pregunta, el nombre que propone docs/mejoras-posibles.md. Recalca: esto es diseño de software de toda la vida, no algo de la IA. Interfaces primero.</aside>
 </section>
 <section class="slide k-diagram" id="s24">
 <p class="kicker">Concepto · git</p>
@@ -630,7 +630,7 @@ npx skills add n0nuser/goodcodereview</code></pre>
 scripts/demo.sh</code></pre><p>Jugamos a la versión nueva. El túnel cambia de URL: <b>escanead el QR otra vez</b>.</p></div>
  <div class="card bad"><p class="label">Si algo falla</p><pre><code>git reset --hard 99-final</code></pre><p>Os lo digo y lo usamos como lección: también pasa en el trabajo.</p></div>
 </div>
-<aside class="notes">Haz el merge en vivo con scripts/fusionar.sh desde main (fusiona feat/server y feat/ui y pasa npm test). Criterio honesto: PASS + arranca y carga en el móvil. Para cargar el código nuevo: Ctrl-C en demo.sh y vuelve a lanzar scripts/demo.sh; el túnel cambia de URL, así que todos vuelven a escanear el QR. Si sale FAIL: git reset --hard 99-final en main (no checkout), relanza demo.sh, dilo claramente y explica qué ha fallado. Que vean que no pasa nada: se analiza y se arregla.</aside>
+<aside class="notes">Haz el merge en vivo con scripts/fusionar.sh desde main (fusiona feat/server y feat/ui y pasa npm test). Criterio honesto: PASS + arranca y carga en el móvil. Para cargar el código nuevo: Ctrl-C en demo.sh y vuelve a lanzar scripts/demo.sh; el túnel cambia de URL, así que todos vuelven a escanear el QR. Si sale FAIL: git reset --hard 99-final en main (tecléalo tú en una terminal, no se lo pidas al agente: tiene denegado reset --hard; no checkout), relanza demo.sh, dilo claramente y explica qué ha fallado. Que vean que no pasa nada: se analiza y se arregla.</aside>
 </section>
 <section class="slide k-play" id="s36">
 <p class="kicker">Minuto 47</p>
