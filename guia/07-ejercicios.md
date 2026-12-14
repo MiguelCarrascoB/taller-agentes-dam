@@ -15,6 +15,8 @@ npm start                        # abre http://localhost:3000 (pantalla del prof
 
 Para jugar con el móvil, abre en el móvil la dirección de tu ordenador en la red local (o usa `scripts/demo.sh`, que abre un túnel público con `cloudflared`; instalación en <https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/>). `docs/mejoras-posibles.md` trae el menú de mejoras de clase. `99-final` es la versión que dejaron los agentes: úsala para comparar, no para copiar.
 
+Cómo se juega (versión actual de `main`; la etiqueta `00-esqueleto` es anterior y aún no trae la reconexión con token, el latido ni la expulsión): el profesor abre `/` (código de sala y QR) y cada móvil entra en `/play` con un nombre de hasta 16 caracteres. Si recargas la página o se corta la conexión, vuelves con el mismo nombre y los mismos puntos: el móvil guarda un `playerToken` en `localStorage` y solo ese navegador puede recuperar el nombre (desde otro sale «Ese nombre ya está en uso»). Si un móvil se bloquea sin cerrar la conexión, el servidor lo detecta con un ping cada 10 s y libera el nombre en unos 20 s. En la sala de espera, el profesor puede hacer clic en un nombre para **expulsar** a ese jugador (pide confirmación): su móvil muestra «Has sido expulsado» y ese nombre ya no puede volver a esa sala.
+
 Reglas del juego: trabaja en **una rama** (`git switch -c ejercicio-1`), commits pequeños, `npm test` en verde antes de dar algo por terminado, y **lee cada diff** antes de aceptarlo. Anota qué falló del agente: es lo más valioso del ejercicio.
 
 ---
@@ -62,6 +64,6 @@ Reglas del juego: trabaja en **una rama** (`git switch -c ejercicio-1`), commits
 
 ## Si te atascas
 
-- Vuelve a la última etiqueta que funcionaba (`git checkout 02-contrato`) y reintenta con un ticket más pequeño.
+- Vuelve al último punto que funcionaba en tu rama (`git reset --hard <commit o etiqueta>`, p. ej. `git reset --hard 02-contrato`) y reintenta con un ticket más pequeño.
 - Abre la conversación con el agente en una sesión nueva y pásale solo el ticket, no el historial.
 - Pega el error completo, y pregunta «¿qué hipótesis hay y cómo la compruebo?», no «arréglalo».

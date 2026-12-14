@@ -68,7 +68,7 @@ Cómo se llaman: en Claude Code con `/nombre` (por ejemplo `/grill-me`); en open
 
 | Así no | Así sí |
 |---|---|
-| «Hazme una app de quiz para clase con salas, ranking y que mole.» | «Añadir `timeLeft` al mensaje `question`.» |
+| «Hazme una app de quiz para clase con salas, ranking y que mole.» | «Añadir `endsAt` al mensaje `question`.» |
 | Mil decisiones las toma por ti. | «Puntos extra por responder rápido, con test.» |
 | Mucho código que nadie ha revisado. | «Mostrar la cuenta atrás en el móvil.» |
 

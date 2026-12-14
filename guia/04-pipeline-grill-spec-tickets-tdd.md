@@ -28,21 +28,24 @@ Una spec útil responde: objetivo, comportamiento esperado, casos límite, lo qu
 
 ## 3. to-tickets: tareas pequeñas
 
-`/to-tickets` parte la spec en **tickets**: trozos pequeños, independientes y con un orden claro. Ejemplo real:
+`/to-tickets` parte la spec en **tickets**: trozos pequeños, independientes y con un orden claro. En Quizzo cada ticket es un archivo `docs/tickets/<server|ui>-NN-<slug>.md`, con el formato que fija la sección «Tickets y spec» de `AGENTS.md` (y `docs/agents/issue-tracker.md`, que es lo que leen `to-spec` y `to-tickets` para saber dónde escribir, sin GitHub Issues ni `/setup-matt-pocock-skills`). Ejemplo:
 
 ```markdown
-# docs/tickets/server-01-puntos-por-rapidez.md
-Objetivo: responder antes da más puntos.
-Archivos: src/server/game.ts, test/game.test.ts
-Criterio de aceptación:
-- Acierto al instante: 200 puntos
-- Acierto al final: 100 puntos
-- Fallo: 0 puntos
-Primero: escribe el test que falla.
-No toques: public/
+<!-- docs/tickets/server-01-puntos-por-rapidez.md -->
+# server-01: Puntos por rapidez
+
+**Qué construir:** responder antes da más puntos.
+**Archivos:** src/server/game.ts, test/game.test.ts
+**No toques:** public/, src/shared/protocol.ts
+**Bloqueado por:** ninguno
+**Estado:** ready-for-agent
+
+- [ ] Acierto al instante: 200 puntos
+- [ ] Acierto al final: 100 puntos
+- [ ] Fallo: 0 puntos
 ```
 
-Observa que el ticket dice los **archivos permitidos** y los **prohibidos**: es lo que permite que dos agentes trabajen a la vez sin pisarse ([capítulo 5](05-agentes-en-paralelo.md)). Al prefijo (`server-`, `ui-`) se le llama el «lado» del ticket.
+Observa que el ticket dice los **archivos permitidos** y los **prohibidos**: es lo que permite que dos agentes trabajen a la vez sin pisarse ([capítulo 5](05-agentes-en-paralelo.md)). Al prefijo (`server-`, `ui-`) se le llama el «lado» del ticket, y cada ticket es de **un solo lado**. Esto contradice a propósito a `to-tickets`, que por defecto pide rebanadas verticales (todas las capas en un ticket): aquí trabajan dos ejecutores en paralelo, uno por lado, así que una mejora que toca los dos lados se parte en un ticket `server-` y otro `ui-`. Que se escriba el test primero lo pide el encargo del ejecutor (TDD), no hace falta repetirlo en cada ticket.
 
 ## Antes de repartir: el contrato
 
@@ -51,7 +54,7 @@ Si servidor y pantalla se comunican con mensajes, el **formato de los mensajes s
 ```ts
 type ServerMsg =
   | { t: 'question'; question: Omit<Question,'correct'>;
-      index: number; total: number; timeLeft: number }  // campo nuevo
+      index: number; total: number; endsAt: number }  // campo nuevo: instante (ms) en que se cierra
   | { t: 'reveal'; correct: number; leaderboard: PlayerView[] } // ...
 ```
 
@@ -65,14 +68,19 @@ La skill `tdd` sigue el ciclo **rojo, verde, mejorar**:
 2. **Verde**: el código mínimo para que pase.
 3. **Mejorar**: limpia sin romper el test.
 
+Un test real del esqueleto (`test/game.test.ts`; `qs` son dos preguntas de prueba, en `q1` la correcta es la opción 1, y `score()` lee la puntuación del ranking):
+
 ```ts
-test('acierto 100, fallo 0', () => {
-  game.answer('ana', 'q1', 2);
-  game.answer('luis', 'q1', 0);
-  expect(game.leaderboard()).toEqual([
-    { nickname: 'ana', score: 100 },
-    { nickname: 'luis', score: 0 },
-  ]);
+it('correct answer gives 100, wrong gives 0', () => {
+  const g = new Game(qs);
+  g.join('Ana');
+  g.join('Bob');
+  g.start();
+  expect(g.answer('Ana', 'q1', 1)).toBe(true);
+  expect(g.answer('Bob', 'q1', 0)).toBe(true);
+  expect(score(g, 'Ana')).toBe(100);
+  expect(score(g, 'Bob')).toBe(0);
+  expect(g.answerCount()).toBe(2);
 });
 ```
 

@@ -29,6 +29,10 @@ git worktree add -b feat/server ../quiz-server     # rama nueva + carpeta nueva
 git worktree add -b feat/ui     ../quiz-ui
 git worktree list                                   # ver todas
 
+# cada worktree es una carpeta nueva sin node_modules: instala en cada una
+(cd ../quiz-server && npm install)
+(cd ../quiz-ui     && npm install)
+
 # cada agente trabaja en SU carpeta y hace commits pequeños
 cd ../quiz-server && claude
 cd ../quiz-ui     && opencode
@@ -36,7 +40,7 @@ cd ../quiz-ui     && opencode
 # al terminar, desde la carpeta principal, en main:
 git merge feat/server
 git merge feat/ui
-npm test
+npm test                    # en quiz-en-vivo, scripts/fusionar.sh hace estos tres pasos
 
 # limpieza
 git worktree remove ../quiz-server
@@ -74,7 +78,7 @@ En el repositorio `quiz-en-vivo` el orquestador no teclea todo esto a mano: usa 
 3. Abre los paneles: el orquestador queda a la izquierda, el agente **`server`** (Claude Code, con `--permission-mode acceptEdits`) arriba a la derecha y el agente **`ui`** (opencode, con el modelo de `opencode.json`) debajo. A cada uno le envía el mismo encargo: leer `AGENTS.md` y `docs/spec.md`, resolver sus tickets con TDD, tocar solo su área, pasar `npm test`, hacer commits pequeños en su rama y terminar con una línea que diga solo **`LISTO`**.
 4. Espera a que los dos paren (máximo 30 minutos cada uno; se cambia con `ESPERA_MIN`). Si uno se bloquea porque pregunta o pide un permiso, avisa y espera a que **tú** le contestes en su panel. Si para sin decir `LISTO`, avisa de que mires su panel.
 5. Abre un panel nuevo abajo a la izquierda con el agente **`revisor`** (Claude Code en modo `dontAsk`, sin poder editar ni hacer commits), que revisa `main...feat/server` y `main...feat/ui` contra la spec y los tickets con `/thermo-nuclear-code-quality-review`, y al final imprime las últimas líneas de su informe.
-6. `scripts/fusionar.sh` (lo lanzas tú después) junta `feat/server` y luego `feat/ui` en `main` con `--no-ff`, ejecuta `npm test` y escribe **PASS** o **FAIL**. En un FAIL (conflicto o tests rotos) te recuerda cómo deshacer lo fusionado (`git reset --hard <commit>`) y el plan B: `git checkout 99-final`.
+6. `scripts/fusionar.sh` (lo lanzas tú después) junta `feat/server` y luego `feat/ui` en `main` con `--no-ff`, ejecuta `npm test` y escribe **PASS** o **FAIL**. En un FAIL (conflicto o tests rotos) te recuerda cómo deshacer lo fusionado (`git reset --hard <commit>`) y el plan B: `git reset --hard 99-final` (en `main`).
 7. Para repetir desde cero, cierra los paneles de los agentes y ejecuta `scripts/limpiar.sh`: borra los dos worktrees y sus ramas. Se niega si alguna rama tiene commits que no están en `main`; con `scripts/limpiar.sh --force` borra igualmente y esos commits se pierden.
 
 Con `scripts/orquestar.sh --dry-run` solo **imprime** los comandos que ejecutaría (worktrees, paneles, agentes), sin crear nada: úsalo para ver qué va a pasar antes de lanzarlo de verdad.
@@ -92,7 +96,7 @@ El `opencode.json` y el `.claude/settings.json` de `quiz-en-vivo` dejan pasar so
 
 ## Cuando falla (y pasa)
 
-En clase llevamos un plan B: etiquetas en git (`00-esqueleto`, `01-spec`, `02-contrato`, `99-final`) para saltar a cualquier fase con `git checkout <etiqueta>`. En tu proyecto, haz lo mismo: un commit o una etiqueta antes de repartir te permite volver atrás si algo sale mal.
+En clase llevamos un plan B: etiquetas en git (`00-esqueleto`, `01-spec`, `02-contrato`, `99-final`) para saltar a cualquier fase sin salir de `main`: `git reset --hard 01-spec`, `git reset --hard 02-contrato` o `git reset --hard 99-final`. No uses `git checkout <etiqueta>`: deja HEAD suelto (fuera de una rama) y `orquestar.sh` y `fusionar.sh` se niegan a funcionar fuera de `main`. Ojo: `reset --hard` tira los commits y cambios de `main` posteriores a la etiqueta, que es justo lo que se quiere en el plan B. En tu proyecto, haz lo mismo: un commit o una etiqueta antes de repartir te permite volver atrás si algo sale mal.
 
 Qué suele fallar: dos agentes tocan el mismo archivo; un agente «arregla» el contrato por su cuenta; un ticket era ambiguo y cada lado lo interpretó distinto. La solución casi siempre está **antes** de lanzar a los agentes, en el contrato y los tickets.
 
