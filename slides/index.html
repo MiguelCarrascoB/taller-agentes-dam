@@ -304,16 +304,16 @@ aside.notes{display:none}
 <p class="kicker">Contexto que entra solo cuando toca</p>
 <h2>Skills: recetas bajo demanda</h2>
 <div class="cols two">
- <div><p>Una carpeta con un <code>SKILL.md</code>: nombre, cuándo usarla y los pasos.</p><p>El agente solo lee la descripción; la receta entera entra en el contexto <b>cuando toca</b>.</p><p class="dim">Hoy usamos las de Matt Pocock: grill-me, to-spec, to-tickets, tdd, code-review.</p></div>
- <pre class="file"><span class="fname">.claude/skills/grill-me/SKILL.md</span><code>---
-name: grill-me
-description: Pregunta al usuario
-  sin piedad sobre su plan
-  antes de programar nada.
+ <div><p>Una carpeta con un <code>SKILL.md</code>: nombre, cuándo usarla y los pasos.</p><p>El agente solo lee la descripción; la receta entera entra en el contexto <b>cuando toca</b>.</p><p class="dim">Hoy usamos las de Matt Pocock: grill-me, to-spec, to-tickets, tdd.</p></div>
+ <pre class="file"><span class="fname">.claude/skills/grilling/SKILL.md</span><code>---
+name: grilling
+description: Grill the user
+  relentlessly about a plan,
+  decision, or idea. …
 ---
-1. Haz UNA pregunta cada vez.
-2. Propón tu respuesta.
-3. Sigue hasta no tener dudas.</code></pre>
+Interview the user relentlessly
+until you reach a shared
+understanding. …</code></pre>
 </div>
 <aside class="notes">Diferencia con AGENTS.md: AGENTS.md siempre está; la skill solo entra cuando hace falta, así no llenamos la mesa. Es un Markdown, nada más: cualquiera puede escribir una. El contenido mostrado es un resumen; el real está en el repo.</aside>
 </section>
@@ -388,12 +388,12 @@ description: Pregunta al usuario
 <h2>API, HTTP y REST</h2>
 <div class="cols two">
   <div class="card analogy"><p class="label">Analogía</p><p>Un <b>camarero</b>: tú no entras en la cocina, le pides algo con un formato conocido y te trae la respuesta.</p><p class="dim">HTTP es el idioma; REST es la forma educada de pedir: verbo + dirección.</p></div>
-  <div class="card example"><p class="label">Ejemplo mínimo</p><pre><code><span class="acc">GET</span> /api/rooms/ABCD
-<span class="dim">→ 200 OK</span>
-<span class="acc">POST</span> /api/rooms
-<span class="dim">→ 201 Created  { "code": "ABCD" }</span></code></pre></div>
+  <div class="card example"><p class="label">Ejemplo mínimo</p><pre><code><span class="acc">GET</span> /qr.svg?room=1234
+<span class="dim">→ 200 OK  (image/svg+xml)</span>
+<span class="acc">GET</span> /qr.svg?room=ab
+<span class="dim">→ 400 Bad Request</span></code></pre></div>
 </div>
-<aside class="notes">Si en la spec sale "endpoint" o "API", aquí. GET = leer, POST = crear. El número es el código de estado: 200 bien, 404 no existe, 500 error del servidor. Lo usáis cada vez que una app pide datos a un servidor.</aside>
+<aside class="notes">Si en la spec sale "endpoint" o "API", aquí. Ejemplo real de Quizzo (src/server/index.ts): GET /qr.svg?room=1234 devuelve el código QR de la sala; con un código que no son 4 dígitos responde 400. GET = leer, POST = crear. El número es el código de estado: 200 bien, 404 no existe, 500 error del servidor. Lo usáis cada vez que una app pide datos a un servidor.</aside>
 </section>
 <section class="slide k-concept" id="s20">
 <p class="kicker">Concepto · JSON</p>
@@ -527,13 +527,14 @@ description: Pregunta al usuario
 <h2>opencode + LM Studio: tu propio modelo</h2>
 <div class="cols two">
  <div><ul class="ticks"><li>Descargas un modelo en LM Studio</li><li>LM Studio lo sirve en <code>localhost:1234</code></li><li>opencode lo usa como un proveedor más</li></ul><p class="dim">Gratis, privado y sin internet. Más lento y menos listo que la nube.</p></div>
- <pre class="file"><span class="fname">opencode.json (extracto)</span><code>"provider": {
-  "lmstudio": {
-    "options": {
-      "baseURL":
-       "<span class="ok">http://localhost:1234/v1</span>"
-    }
+ <pre class="file"><span class="fname">opencode.json (extracto)</span><code>"providers": {
+ "lmstudio": {
+  "package": "…/openai-compatible",
+  "settings": {
+   "baseURL":
+    "<span class="ok">http://localhost:1234/v1</span>"
   }
+ }
 }</code></pre>
 </div>
 <aside class="notes">MIENTRAS TRABAJAN LOS AGENTES. Demo lateral en vivo: abre LM Studio, enseña el modelo cargado, y en otra terminal lanza opencode con el proveedor lmstudio y pídele algo pequeño (explicar una función). No está en el camino crítico: si falla, se cuenta y seguimos. Nube = más calidad, pagas y el código sale; local = gratis y privado, necesitas RAM. En la guía está el modelo recomendado y la RAM mínima.</aside>

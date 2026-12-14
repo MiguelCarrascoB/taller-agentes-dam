@@ -2,18 +2,17 @@
 
 Cada término en una línea, por orden alfabético. Los números remiten al capítulo donde se explica.
 
-- **AGENTS.md**: archivo en la raíz del proyecto que el agente lee siempre al empezar: cómo se ejecuta, qué hay en cada carpeta y qué reglas no se rompen. Claude Code lo llama `CLAUDE.md`. [3](guia/03-contexto-agents-md-y-skills.md)
 - **Agente**: modelo que, dentro de un bucle, pide acciones (leer, editar, ejecutar) hasta terminar una tarea. [1](guia/01-que-es-un-harness.md)
+- **AGENTS.md**: archivo en la raíz del proyecto que el agente lee siempre al empezar: cómo se ejecuta, qué hay en cada carpeta y qué reglas no se rompen. Claude Code lo llama `CLAUDE.md`. [3](guia/03-contexto-agents-md-y-skills.md)
 - **API**: forma acordada de pedirle algo a un programa, sin saber cómo funciona por dentro (el camarero que lleva tu pedido a la cocina).
 - **Bucle del agente**: ciclo «el modelo decide, el harness ejecuta, el resultado vuelve al contexto». [1](guia/01-que-es-un-harness.md)
-- **Ventana de contexto**: lo que el modelo puede ver a la vez (mensajes, archivos, resultados). Si se llena, lo viejo se pierde. [1](guia/01-que-es-un-harness.md)
 - **Cloudflared (túnel)**: programa que da a tu ordenador una dirección pública temporal para que los móviles entren desde fuera de tu red.
 - **Contrato**: acuerdo escrito sobre el formato de los mensajes entre dos partes (en Quizzo, `src/shared/protocol.ts`). Se fija antes de repartir el trabajo. [5](guia/05-agentes-en-paralelo.md)
 - **Ejecutor**: agente que resuelve tickets concretos en su worktree. [5](guia/05-agentes-en-paralelo.md)
 - **Grill (`grill-me`)**: skill en la que el agente te interroga, una pregunta cada vez, hasta aclarar el plan. [4](guia/04-pipeline-grill-spec-tickets-tdd.md)
 - **Harness**: el programa que une modelo, herramientas y bucle (Claude Code, opencode). [1](guia/01-que-es-un-harness.md)
-- **Herramienta (tool)**: acción que el harness permite al modelo: leer un archivo, editarlo, ejecutar un comando. [1](guia/01-que-es-un-harness.md)
 - **herdr**: gestor de terminales para varios agentes a la vez, con sesiones persistentes. [5](guia/05-agentes-en-paralelo.md)
+- **Herramienta (tool)**: acción que el harness permite al modelo: leer un archivo, editarlo, ejecutar un comando. [1](guia/01-que-es-un-harness.md)
 - **HTTP**: «idioma» de la web: una petición, una respuesta y se acabó. Como mandar cartas.
 - **JSON**: formato de texto con etiquetas y valores que entienden todos los lenguajes. Como un objeto de Java escrito en texto.
 - **LLM**: modelo de lenguaje grande; predice el siguiente trozo de texto, entrenado con muchísimo texto y código. [1](guia/01-que-es-un-harness.md)
@@ -28,7 +27,7 @@ Cada término en una línea, por orden alfabético. Los números remiten al cap�
 - **Prompt injection**: texto externo (web, README, issue) con órdenes que el agente puede obedecer creyendo que son tuyas. [6](guia/06-revision-de-codigo.md)
 - **Protocolo**: conjunto de mensajes y formatos que dos programas se envían. Ver contrato.
 - **Rama (branch)**: línea de trabajo aparte dentro de un repositorio git. [5](guia/05-agentes-en-paralelo.md)
-- **REST**: forma ordenada de usar HTTP: un verbo (`GET`, `POST`) más una dirección (`/api/rooms/ABCD`).
+- **REST**: forma ordenada de usar HTTP: un verbo (`GET`, `POST`) más una dirección (`/qr.svg?room=1234`).
 - **Revisor**: agente distinto del autor que critica el código contra la spec. [6](guia/06-revision-de-codigo.md)
 - **Secretos**: claves de API y contraseñas. Van en `.env`, que está en `.gitignore`; nunca en el repositorio. [6](guia/06-revision-de-codigo.md)
 - **Skill**: carpeta con un `SKILL.md` (nombre, cuándo usarla, pasos) que entra en el contexto solo cuando hace falta. [3](guia/03-contexto-agents-md-y-skills.md)
@@ -38,5 +37,6 @@ Cada término en una línea, por orden alfabético. Los números remiten al cap�
 - **Ticket**: tarea pequeña y comprobable, con objetivo, archivos permitidos, criterio de aceptación y lo que no hay que tocar. [4](guia/04-pipeline-grill-spec-tickets-tdd.md)
 - **tmux**: multiplexor de terminal clásico para tener varios paneles y sesiones persistentes. [5](guia/05-agentes-en-paralelo.md)
 - **Token**: trozo de texto («sílaba») con el que lee y cobra el modelo. [1](guia/01-que-es-un-harness.md)
+- **Ventana de contexto**: lo que el modelo puede ver a la vez (mensajes, archivos, resultados). Si se llena, lo viejo se pierde. [1](guia/01-que-es-un-harness.md)
 - **WebSocket**: conexión que se queda abierta y por la que ambas partes hablan cuando quieren, como una llamada de teléfono (frente a HTTP, que son cartas).
 - **Worktree**: una rama de git en otra carpeta, para que cada agente tenga la suya. [5](guia/05-agentes-en-paralelo.md)

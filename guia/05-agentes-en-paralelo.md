@@ -63,17 +63,21 @@ tmux new -s taller            # sesión nueva
 tmux attach -t taller         # volver
 ```
 
-Distribución de clase: orquestador a la izquierda, servidor arriba a la derecha, interfaz abajo a la derecha, y un cuarto panel para el revisor.
+Distribución de clase: orquestador a la izquierda, servidor (`server`) arriba a la derecha, interfaz (`ui`) debajo, y el revisor (`revisor`) en un cuarto panel abajo a la izquierda.
 
 ## El script `orquestar`
 
-En el repositorio `quiz-en-vivo` el orquestador no teclea todo esto a mano: usa la skill `orquestar` (`.claude/skills/orquestar`), que ejecuta `scripts/orquestar.sh`. Lo que hace, en orden:
+En el repositorio `quiz-en-vivo` el orquestador no teclea todo esto a mano: usa la skill `orquestar` (`.claude/skills/orquestar/SKILL.md`), que ejecuta `scripts/orquestar.sh`. Hay que lanzarlo **dentro de un panel de herdr**, desde `main`, con el árbol limpio, `docs/spec.md` y los tickets ya con commit y `node_modules` instalado. Lo que hace, en orden:
 
-1. Comprueba que estás dentro de herdr y que existen los tickets `docs/tickets/server-*.md` y `docs/tickets/ui-*.md`, y que el contrato está commiteado.
-2. Crea los worktrees `../quiz-server` (rama `feat/server`) y `../quiz-ui` (rama `feat/ui`) desde `main`.
-3. Abre los paneles y arranca **Claude Code** en el worktree del servidor y **opencode** (con un modelo de opencode-go) en el de la interfaz, cada uno con el mismo encargo: «lee `AGENTS.md` y resuelve tus tickets con TDD; haz commit en tu rama».
-4. Cuando ambos terminan, abre un cuarto panel con un **revisor** (ver [capítulo 6](06-revision-de-codigo.md)) que critica las dos ramas contra la spec.
-5. `scripts/fusionar.sh` junta `feat/server` y `feat/ui` en `main`, ejecuta `npm test` y escribe **PASS** o **FAIL**.
+1. Comprueba esos requisitos (herdr, `jq`, rama `main`, sin cambios sin commit, `docs/spec.md`, `node_modules`) y que hay tickets `docs/tickets/server-*.md` y/o `docs/tickets/ui-*.md`. Si solo hay de un lado, arranca solo ese ejecutor. Si ya existen `../quiz-server`, `../quiz-ui` o las ramas `feat/*` de una ejecución anterior, se niega a seguir.
+2. Crea los worktrees `../quiz-server` (rama `feat/server`) y `../quiz-ui` (rama `feat/ui`) desde `main`, con `node_modules` enlazado al de `main`.
+3. Abre los paneles: el orquestador queda a la izquierda, el agente **`server`** (Claude Code, con `--permission-mode acceptEdits`) arriba a la derecha y el agente **`ui`** (opencode, con el modelo de `opencode.json`) debajo. A cada uno le envía el mismo encargo: leer `AGENTS.md` y `docs/spec.md`, resolver sus tickets con TDD, tocar solo su área, pasar `npm test`, hacer commits pequeños en su rama y terminar con una línea que diga solo **`LISTO`**.
+4. Espera a que los dos paren (máximo 30 minutos cada uno; se cambia con `ESPERA_MIN`). Si uno se bloquea porque pregunta o pide un permiso, avisa y espera a que **tú** le contestes en su panel. Si para sin decir `LISTO`, avisa de que mires su panel.
+5. Abre un panel nuevo abajo a la izquierda con el agente **`revisor`** (Claude Code en modo `dontAsk`, sin poder editar ni hacer commits), que revisa `main...feat/server` y `main...feat/ui` contra la spec y los tickets con `/thermo-nuclear-code-quality-review`, y al final imprime las últimas líneas de su informe.
+6. `scripts/fusionar.sh` (lo lanzas tú después) junta `feat/server` y luego `feat/ui` en `main` con `--no-ff`, ejecuta `npm test` y escribe **PASS** o **FAIL**. En un FAIL (conflicto o tests rotos) te recuerda cómo deshacer lo fusionado (`git reset --hard <commit>`) y el plan B: `git checkout 99-final`.
+7. Para repetir desde cero, cierra los paneles de los agentes y ejecuta `scripts/limpiar.sh`: borra los dos worktrees y sus ramas. Se niega si alguna rama tiene commits que no están en `main`; con `scripts/limpiar.sh --force` borra igualmente y esos commits se pierden.
+
+Con `scripts/orquestar.sh --dry-run` solo **imprime** los comandos que ejecutaría (worktrees, paneles, agentes), sin crear nada: úsalo para ver qué va a pasar antes de lanzarlo de verdad.
 
 Puedes leer los scripts antes de ejecutarlos: son cortos y, como con las skills, es lo que debes hacer con cualquier script ajeno. Si no estás en herdr, el **modo manual** es exactamente la secuencia de `git worktree` de arriba, con tus agentes en terminales distintas y, para cada uno, un prompt como:
 
@@ -82,7 +86,9 @@ Lee AGENTS.md y resuelve docs/tickets/server-*.md con TDD.
 No toques public/ ni src/shared/protocol.ts. Haz commits pequeños en esta rama.
 ```
 
-> Nota para quien lea esto antes de que el repo esté público: el script y la skill se añaden al repo de la demo en la parte final de la preparación. Si tu copia no los trae, usa el modo manual.
+### Permisos de la demo
+
+El `opencode.json` y el `.claude/settings.json` de `quiz-en-vivo` dejan pasar solo lo imprescindible (leer, editar, `npm test`, `git status/diff/log/add/commit`) y **deniegan** `git push` y `git reset --hard`; en opencode, todo lo demás se deniega por defecto. Las entradas que empiezan por `rtk ...` en `opencode.json` son específicas de la máquina del instructor: puedes borrarlas en tu copia.
 
 ## Cuando falla (y pasa)
 

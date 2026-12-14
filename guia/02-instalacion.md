@@ -153,7 +153,7 @@ npx skills@latest add mattpocock/skills -a opencode        # para opencode
 claude plugin install mattpocock-skills@claude-plugins-official   # para Claude Code
 ```
 
-Cuando el instalador pregunte qué skills, incluye `setup-matt-pocock-skills` y ejecútala una vez por repo desde el agente. El repo `quiz-en-vivo` ya trae las skills dentro de `.claude/skills`.
+Instala las skills (incluye `setup-matt-pocock-skills` si el instalador te deja elegir) y, ya dentro del agente, ejecuta `/setup-matt-pocock-skills` una vez por repo. El repo `quiz-en-vivo` ya trae las skills dentro de `.claude/skills`.
 
 ## Si algo no va
 
