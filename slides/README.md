@@ -16,12 +16,14 @@ Abre `slides/index.html` en cualquier navegador moderno (doble clic vale). Funci
 | → · espacio · AvPág · Intro | Siguiente diapositiva |
 | ← · RePág · Retroceso | Diapositiva anterior |
 | Inicio / Fin | Primera / última |
-| `N` | Mostrar u ocultar las notas del ponente |
+| `N` | Mostrar u ocultar las notas del ponente (panel en la propia ventana) |
+| `P` | Abrir la ventana del presentador (notas, siguiente diapositiva, número y reloj) |
+| `R` | Reiniciar el reloj (en la ventana del presentador) |
 | `F` | Pantalla completa |
 
 El número de diapositiva va en la URL (`index.html#12`), así que se puede enlazar o recargar sin perder la posición. Un clic en el tercio izquierdo retrocede y en el resto avanza.
 
-Las notas aparecen en un panel en la parte de abajo **y se proyectan**: actívalas solo en tu pantalla o mientras ensayas. Las diapositivas con la etiqueta ámbar «mientras trabajan los agentes» (minutos 30–45) son para hablar mientras los agentes trabajan.
+Con `N` las notas aparecen en un panel abajo **y se proyectan**: úsalo solo mientras ensayas. Para proyectar sin que se vean, pulsa `P`: se abre una ventana de presentador (`index.html?presenter#n`) con las notas, el título de la siguiente diapositiva, el número y un reloj que arranca al abrirla (`R` lo reinicia). Arrastra esa ventana a tu pantalla y proyecta la otra. Ambas ventanas se sincronizan en los dos sentidos (BroadcastChannel, con `localStorage` como respaldo), funcionan sin conexión y también desde `file://`; las dos deben abrirse en el mismo navegador. Si el navegador bloquea la ventana emergente, permítela. Las diapositivas con la etiqueta ámbar «mientras trabajan los agentes» (minutos 30–45) son para hablar mientras los agentes trabajan.
 
 ## QR
 
