@@ -1,6 +1,6 @@
 # 5. Agentes en paralelo
 
-Con tareas pequeñas e independientes ([capítulo 4](04-pipeline-grill-spec-tickets-tdd.md)), varios agentes pueden trabajar a la vez. En clase: un **orquestador**, dos **ejecutores** y un **revisor**. Aquí está cómo se monta y cómo hacerlo a mano.
+Con tareas pequeñas e independientes ([capítulo 4](04-pipeline-grill-spec-tickets-tdd.md)), varios agentes pueden trabajar a la vez. En clase: el **orquestador** fue el profesor (repartió a mano), dos **ejecutores** (Claude Code y opencode) y, al final, un **revisor**. Aquí está cómo se monta.
 
 ## Regla 1: el contrato primero
 
@@ -56,7 +56,7 @@ Si el merge da conflicto, es la señal de que dos tickets tocaban el mismo archi
 
 Necesitas varias terminales visibles a la vez, una por agente.
 
-**herdr** (<https://herdr.dev>) es un gestor de terminales pensado para agentes. Las sesiones viven en un servidor y siguen aunque cierres la ventana; además, un agente puede abrir paneles y lanzar a otros agentes, que es lo que hace el orquestador. Instalación en el [capítulo 2](02-instalacion.md#herramientas-para-el-capítulo-5). Para explorar su CLI: `herdr --help`, `herdr pane --help`.
+**herdr** (<https://herdr.dev>) es un gestor de terminales pensado para agentes. Las sesiones viven en un servidor y siguen aunque cierres la ventana; además, un agente puede abrir paneles y lanzar a otros agentes (lo que hace el script `orquestar`, más abajo). Instalación en el [capítulo 2](02-instalacion.md#herramientas-para-el-capítulo-5). Para explorar su CLI: `herdr --help`, `herdr pane --help`.
 
 **tmux** es la alternativa clásica y gratuita (<https://github.com/tmux/tmux/wiki/Installing>):
 
@@ -67,11 +67,15 @@ tmux new -s taller            # sesión nueva
 tmux attach -t taller         # volver
 ```
 
-Distribución de clase: orquestador a la izquierda, servidor (`server`) arriba a la derecha, interfaz (`ui`) debajo, y el revisor (`revisor`) en un cuarto panel abajo a la izquierda.
+En clase, una pestaña por cosa: Claude en `main` (grill, spec, tickets, contrato), Claude en `../quiz-server`, opencode en `../quiz-ui`, opencode con LM Studio para una pregunta de solo lectura, y una terminal normal para git.
 
-## El script `orquestar`
+## En clase: repartir a mano
 
-En el repositorio `quiz-en-vivo` el orquestador no teclea todo esto a mano: usa la skill `orquestar` (`.claude/skills/orquestar/SKILL.md`), que ejecuta `scripts/orquestar.sh`. Hay que lanzarlo **dentro de un panel de herdr**, desde `main`, con el árbol limpio, `docs/spec.md` y los tickets ya con commit y `node_modules` instalado. Lo que hace, en orden:
+En clase lo hicimos a mano, con los comandos de la sección de git: dos `git worktree add` (con `node_modules` enlazado al de `main`), `claude --permission-mode acceptEdits` en `../quiz-server` y `opencode` en `../quiz-ui`, el mismo encargo pegado en cada uno (leer `AGENTS.md` y `docs/spec.md`, resolver sus tickets, tocar solo su área, `npm test`, commits pequeños y terminar con **`LISTO`**) y, cuando los dos acabaron, `scripts/fusionar.sh`. Los comandos exactos están en `DEMO-RUNBOOK.md` de `quiz-en-vivo`.
+
+## Extra: el script `orquestar`
+
+El repositorio `quiz-en-vivo` trae también una versión automática, que no usamos en clase porque necesita el servidor clásico de herdr: la la skill `orquestar` (`.claude/skills/orquestar/SKILL.md`), que ejecuta `scripts/orquestar.sh`. Hay que lanzarlo **dentro de un panel de herdr**, desde `main`, con el árbol limpio, `docs/spec.md` y los tickets ya con commit y `node_modules` instalado. Lo que hace, en orden:
 
 1. Comprueba esos requisitos (herdr, `jq`, rama `main`, sin cambios sin commit, `docs/spec.md`, `node_modules`) y que hay tickets `docs/tickets/server-*.md` y/o `docs/tickets/ui-*.md`. Si solo hay de un lado, arranca solo ese ejecutor. Si ya existen `../quiz-server`, `../quiz-ui` o las ramas `feat/*` de una ejecución anterior, se niega a seguir.
 2. Crea los worktrees `../quiz-server` (rama `feat/server`) y `../quiz-ui` (rama `feat/ui`) desde `main`, con `node_modules` enlazado al de `main`.

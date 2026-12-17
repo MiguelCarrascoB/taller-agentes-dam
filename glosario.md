@@ -22,7 +22,7 @@ Cada término en una línea, por orden alfabético. Los números remiten al cap�
 - **Modelo**: ver LLM.
 - **opencode**: harness de código abierto que funciona con muchos modelos distintos. [2](guia/02-instalacion.md)
 - **opencode-go**: suscripción barata de opencode con modelos de código ya probados. [2](guia/02-instalacion.md)
-- **Orquestador**: agente que reparte tickets a los ejecutores y coordina. [5](guia/05-agentes-en-paralelo.md)
+- **Orquestador**: persona o agente que reparte tickets a los ejecutores y coordina (en clase, el profesor). [5](guia/05-agentes-en-paralelo.md)
 - **Pipeline**: grill, spec, tickets, TDD y revisión. [4](guia/04-pipeline-grill-spec-tickets-tdd.md)
 - **Prompt injection**: texto externo (web, README, issue) con órdenes que el agente puede obedecer creyendo que son tuyas. [6](guia/06-revision-de-codigo.md)
 - **Protocolo**: conjunto de mensajes y formatos que dos programas se envían. Ver contrato.

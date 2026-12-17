@@ -22,7 +22,7 @@ Guía para seguir en casa después del taller de 60 minutos para 2º de DAM. Aqu
 | 2 | [guia/02-instalacion.md](guia/02-instalacion.md) | Instalar opencode, LM Studio o Claude Code (Windows, macOS, Linux) |
 | 3 | [guia/03-contexto-agents-md-y-skills.md](guia/03-contexto-agents-md-y-skills.md) | `AGENTS.md`, skills y tareas pequeñas |
 | 4 | [guia/04-pipeline-grill-spec-tickets-tdd.md](guia/04-pipeline-grill-spec-tickets-tdd.md) | El pipeline completo con ejemplos |
-| 5 | [guia/05-agentes-en-paralelo.md](guia/05-agentes-en-paralelo.md) | Worktrees, herdr/tmux y el script `orquestar` |
+| 5 | [guia/05-agentes-en-paralelo.md](guia/05-agentes-en-paralelo.md) | Worktrees, herdr/tmux y cómo repartir a mano (y el script `orquestar`) |
 | 6 | [guia/06-revision-de-codigo.md](guia/06-revision-de-codigo.md) | Agentes que revisan, y cómo revisar tú |
 | 7 | [guia/07-ejercicios.md](guia/07-ejercicios.md) | 4 ejercicios con Quizzo |
 | - | [glosario.md](glosario.md) | Todos los términos, en una línea |
