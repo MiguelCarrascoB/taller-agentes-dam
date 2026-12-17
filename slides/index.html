@@ -213,7 +213,7 @@ aside.notes{display:none}
   <p class="accent-text">En 45 minutos unos agentes lo habrán mejorado.<br><b>Y lo que mejoren lo decidís vosotros.</b></p>
  </div>
 </div>
-<aside class="notes">Cambia a la pestaña del host de Quizzo (scripts/demo.sh ya lanzado: túnel cloudflared + servidor). El QR lo pinta la propia app con PUBLIC_URL, la URL del túnel, que cambia cada vez que reinicias demo.sh: por eso no está en esta diapositiva, y si reinicias hay que volver a escanear. Usan sus datos móviles, no mi hotspot. Juega 2 preguntas. Si alguien no entra, que mire con el de al lado, no paramos. Vuelve aquí y di: "esto es el antes; en 45 minutos lo habrán mejorado unos agentes y vosotros vais a decidir cómo".</aside>
+<aside class="notes">Cambia a la pestaña del host de Quizzo (scripts/demo.sh ya lanzado: Tailscale Funnel + servidor). El QR lo pinta la propia app con PUBLIC_URL, la URL pública fija de Funnel; lo que cambia en cada reinicio es la sala, por eso el QR no está en esta diapositiva. Deja visible la terminal de demo.sh: ahí salen los apodos rechazados. Usan sus datos móviles, no mi hotspot. Juega 2 preguntas. Si alguien no entra, que mire con el de al lado, no paramos. Vuelve aquí y di: "esto es el antes; en 45 minutos lo habrán mejorado unos agentes y vosotros vais a decidir cómo".</aside>
 </section>
 <section class="slide k-agenda" id="s3">
 <p class="kicker">Hoy</p>
@@ -223,7 +223,7 @@ aside.notes{display:none}
  <li><span class="t">5–12</span><span>Fundamentos: LLM, tokens, harness</span></li>
  <li><span class="t">12–17</span><span>Contexto: AGENTS.md, skills, tareas pequeñas</span></li>
  <li><span class="t">17–30</span><span>Pipeline en vivo: vosotros respondéis al agente</span></li>
- <li><span class="t">30–45</span><span>Agentes en paralelo + revisor</span></li>
+ <li><span class="t">30–45</span><span>Dos agentes en paralelo + un modelo local</span></li>
  <li><span class="t">45–55</span><span>Jugar a la versión nueva · qué falló</span></li>
 </ol>
 <aside class="notes">Un vistazo rápido, 20 segundos. Recalca que en el bloque 17–30 participan ellos: el agente les va a hacer preguntas y ellos contestan.</aside>
@@ -295,15 +295,19 @@ aside.notes{display:none}
 <section class="slide k-trace" id="s9">
 <p class="kicker">Un bucle de verdad</p>
 <h2>«Arregla el test que falla»</h2>
+<p class="lead">El modelo no toca tu ordenador: <b>pide</b>. El harness lo <b>hace</b> y le devuelve el resultado. Se repite hasta que el modelo dice «listo».</p>
 <ol class="trace">
- <li><span class="who m">modelo</span><span>Quiero ejecutar <code>npm test</code></span></li>
- <li><span class="who t">harness</span><span>✗ 1 fallo en <code>game.test.ts</code>: score = 0</span></li>
- <li><span class="who m">modelo</span><span>Quiero leer <code>src/server/game.ts</code></span></li>
- <li><span class="who m">modelo</span><span>Quiero editar la línea 42</span></li>
- <li><span class="who t">harness</span><span>✓ todos los tests pasan</span></li>
- <li><span class="who m">modelo</span><span>Listo: faltaba sumar los puntos.</span></li>
+ <li><span class="who m">pide</span><span>«Ejecuta <code>npm test</code>»</span></li>
+ <li><span class="who t">devuelve</span><span>✗ 1 test falla: esperaba 100 puntos y hay 0</span></li>
+ <li><span class="who m">pide</span><span>«Enséñame <code>src/server/game.ts</code>»</span></li>
+ <li><span class="who t">devuelve</span><span>el contenido del archivo</span></li>
+ <li><span class="who m">pide</span><span>«Cambia la línea 54: suma los puntos al acertar»</span></li>
+ <li><span class="who t">devuelve</span><span>✓ archivo editado</span></li>
+ <li><span class="who m">pide</span><span>«Ejecuta <code>npm test</code> otra vez»</span></li>
+ <li><span class="who t">devuelve</span><span>✓ todos los tests pasan</span></li>
+ <li><span class="who m">responde</span><span>«Listo: faltaba sumar los puntos.» Fin del bucle.</span></li>
 </ol>
-<aside class="notes">Recorre los pasos con el dedo. Cada línea "modelo" es el LLM pidiendo algo; cada línea "harness" es el programa ejecutándolo de verdad en tu máquina. Ojo: ejecuta comandos de verdad. Por eso el harness te pide permiso.</aside>
+<aside class="notes">Azul = el modelo (solo escribe texto: pide cosas). Verde = el harness (Claude Code, opencode), que ejecuta de verdad en tu máquina y le devuelve lo que ha pasado. Cada pareja pide/devuelve es una vuelta del bucle; el modelo decide la siguiente vuelta mirando el resultado. Por eso el harness te pide permiso antes de ejecutar: los comandos son de verdad.</aside>
 </section>
 <section class="slide k-table" id="s10">
 <p class="kicker">Mismo patrón, distinto cerebro</p>
@@ -409,7 +413,7 @@ understanding. …</code></pre>
  <div><p>El agente pregunta. Votamos a mano alzada. Yo tecleo la respuesta.</p><p class="dim">Lo básico ya está hecho: salas, unirse por QR, preguntas, respuestas, puntos.</p></div>
  <div class="chips"><span>Nombre y colores</span><span>Cuenta atrás</span><span>Puntos por rapidez</span><span>Bonus por racha</span><span>Mostrar la correcta</span><span>Podio animado</span><span>Sonidos</span></div>
 </div>
-<aside class="notes">Cambia al panel del orquestador y lanza grill-me con "mejorar el quiz en vivo para clase". Lee en voz alta cada pregunta y propón opciones de la lista. Máximo ~6 minutos: si se alarga, corta y haz git reset --hard 01-spec en main (spec ya preparada; tecléalo tú en una terminal, no se lo pidas al agente: tiene denegado reset --hard; no uses checkout: deja HEAD suelto y los scripts exigen estar en main) y dilo abiertamente. Luego to-spec y to-tickets; enseña un ticket en pantalla. Cuando la spec mencione API, JSON o WebSocket, pasa a las diapositivas de concepto.</aside>
+<aside class="notes">En la pestaña de Claude, lanza grill-me con "mejorar el quiz en vivo para clase". Lee en voz alta cada pregunta y propón opciones de la lista. Máximo ~6 minutos: si se alarga, corta y haz git reset --hard 01-spec en main (spec ya preparada; tecléalo tú en una terminal, no se lo pidas al agente: tiene denegado reset --hard; no uses checkout: deja HEAD suelto y fusionar.sh exige estar en main) y dilo abiertamente. Luego to-spec y to-tickets; enseña un ticket en pantalla.</aside>
 </section>
 <section class="slide k-code" id="s18">
 <p class="kicker">Resultado · to-spec → to-tickets</p>
@@ -425,65 +429,9 @@ understanding. …</code></pre>
 - [ ] Fallo               → <span class="ok">0</span> puntos</code></pre>
 <aside class="notes">Ejemplo ilustrativo (en el esqueleto acertar vale 100 fijos); el de clase será el que salga de sus respuestas. Formato fijado en AGENTS.md (sección «Tickets y spec»): un archivo por ticket en docs/tickets/, un solo lado por ticket (server o ui). Fijaos en tres cosas: criterio de aceptación comprobable, qué archivos tocar y cuáles NO tocar. Eso último es lo que permite tener dos agentes a la vez sin pisarse. El test primero lo pide el encargo del ejecutor (TDD), no el ticket.</aside>
 </section>
-<section class="slide k-concept" id="s19">
-<p class="kicker">Concepto · API · HTTP · REST</p>
-<h2>API, HTTP y REST</h2>
-<div class="cols two">
-  <div class="card analogy"><p class="label">Analogía</p><p>Un <b>camarero</b>: tú no entras en la cocina, le pides algo con un formato conocido y te trae la respuesta.</p><p class="dim">HTTP es el idioma; REST es la forma educada de pedir: verbo + dirección.</p></div>
-  <div class="card example"><p class="label">Ejemplo mínimo</p><pre><code><span class="acc">GET</span> /qr.svg?room=1234
-<span class="dim">→ 200 OK  (image/svg+xml)</span>
-<span class="acc">GET</span> /qr.svg?room=ab
-<span class="dim">→ 400 Bad Request</span></code></pre></div>
-</div>
-<aside class="notes">Si en la spec sale "endpoint" o "API", aquí. Ejemplo real de Quizzo (src/server/index.ts): GET /qr.svg?room=1234 devuelve el código QR de la sala; con un código que no son 4 dígitos responde 400. GET = leer, POST = crear. El número es el código de estado: 200 bien, 404 no existe, 500 error del servidor. Lo usáis cada vez que una app pide datos a un servidor.</aside>
-</section>
-<section class="slide k-concept" id="s20">
-<p class="kicker">Concepto · JSON</p>
-<h2>JSON: el formato en que se hablan</h2>
-<div class="cols two">
-  <div class="card analogy"><p class="label">Analogía</p><p>Un <b>formulario</b> con casillas etiquetadas: cualquiera, en cualquier lenguaje, sabe leerlo.</p><p class="dim">Como un objeto de Java escrito en texto.</p></div>
-  <div class="card example"><p class="label">Ejemplo mínimo</p><pre><code>{
-  <span class="acc">"t"</span>: "answer",
-  <span class="acc">"questionId"</span>: "q3",
-  <span class="acc">"option"</span>: 2
-}</code></pre><p class="dim">Lo que manda tu móvil al responder.</p></div>
-</div>
-<aside class="notes">Llaves = objeto, corchetes = lista, texto entre comillas. Este es literalmente el mensaje que envía el móvil cuando pulsáis una respuesta en Quizzo.</aside>
-</section>
-<section class="slide k-concept" id="s21">
-<p class="kicker">Concepto · WebSocket</p>
-<h2>WebSocket: una llamada que no se cuelga</h2>
-<div class="cols two">
-  <div class="card analogy"><p class="label">Analogía</p><p>HTTP es mandar <b>cartas</b>: pregunta, respuesta, fin. WebSocket es una <b>llamada de teléfono</b> abierta: los dos hablan cuando quieren.</p></div>
-  <div class="card example"><p class="label">Ejemplo mínimo</p><pre><code><span class="dim">servidor → 40 móviles</span>
-{ "t": "question",
-  "question": { "text": "¿Qué es un token?", … },
-  "index": 2, "total": 8 }
-<span class="dim">móvil → servidor</span>
-{ "t": "answer", "questionId": "q3", "option": 1 }</code></pre></div>
-</div>
-<aside class="notes">Por qué lo necesitamos: cuando el host pasa de pregunta, el servidor tiene que avisar a los 40 móviles a la vez, sin que ellos pregunten. Con HTTP normal tendrían que estar preguntando "¿hay pregunta nueva?" sin parar.</aside>
-</section>
 <section class="slide k-section" id="s22">
-<p class="sec-num">04</p><h2 class="sec">Contrato y paralelo</h2><p class="lead">Dos agentes, un proyecto, cero choques.</p>
+<p class="sec-num">04</p><h2 class="sec">Dos agentes en paralelo</h2><p class="lead">Dos agentes, un proyecto, cero choques.</p>
 <aside class="notes">Minuto ~27. Transición: ya tenemos tickets; ahora vamos a repartirlos entre dos agentes que trabajan a la vez.</aside>
-</section>
-<section class="slide k-code" id="s23">
-<p class="kicker">Contrato primero</p>
-<h2>Antes de repartir, se firma el contrato</h2>
-<div class="cols two">
- <div><p>El backend y la interfaz se hablan con mensajes. Si los dos agentes se inventan el formato, no encajará.</p><p>El orquestador amplía <code>protocol.ts</code> y lo sube a <code>main</code> <b>antes</b> de repartir.</p><p class="dim">Como acordar el enchufe antes de fabricar el cargador.</p></div>
- <pre class="file" style="font-size:30px"><span class="fname">src/shared/protocol.ts</span><code><span class="acc">type</span> ServerMsg = …
-| { t: 'question';
-    question: Omit&lt;Question,'correct'&gt;;
-    index: number; total: number;
-    <span class="ok">endsAt: number</span> }     <span class="dim">// nuevo</span>
-
-<span class="acc">type</span> PlayerView = {
-  nickname: string; score: number;
-  <span class="ok">streak: number</span> }        <span class="dim">// nuevo</span></code></pre>
-</div>
-<aside class="notes">En pantalla: el orquestador edita src/shared/protocol.ts y hace commit en main. Si se atasca: git reset --hard 02-contrato en main (tecléalo tú en una terminal, no se lo pidas al agente: tiene denegado reset --hard; no checkout: los scripts exigen estar en main). endsAt es el instante (ms) en que se cierra la pregunta, el nombre que propone docs/mejoras-posibles.md. Recalca: esto es diseño de software de toda la vida, no algo de la IA. Interfaces primero.</aside>
 </section>
 <section class="slide k-diagram" id="s24">
 <p class="kicker">Concepto · git</p>
@@ -509,22 +457,22 @@ understanding. …</code></pre>
 </section>
 <section class="slide k-diagram" id="s25">
 <p class="kicker">Minuto 30 · el montaje</p>
-<h2>Un orquestador, dos ejecutores, un revisor</h2>
+<h2>Yo reparto: dos agentes y un modelo local</h2>
 
-<svg class="diagram" viewBox="0 0 1700 640" role="img" aria-label="herdr con cuatro paneles: orquestador, servidor, interfaz y revisor">
+<svg class="diagram" viewBox="0 0 1700 640" role="img" aria-label="Cuatro terminales: yo reparto, Claude Code con el servidor, opencode con la interfaz y opencode con un modelo local">
  
  <g class="pane orch">
  <rect x="10" y="10" width="830" height="305" rx="18"/>
  <rect x="10" y="10" width="830" height="60" rx="18" class="bar"/><rect x="10" y="50" width="830" height="20" class="bar"/>
- <text x="38" y="52" class="t-pane">① Orquestador</text>
- <text x="812" y="52" class="t-pane dim" text-anchor="end">Claude Code · main</text>
- <text x="38" y="122" class="t-code">$ crea worktrees y lanza agentes</text><text x="38" y="170" class="t-code">→ ticket server-* a ②</text><text x="38" y="218" class="t-code">→ ticket ui-* a ③</text>
+ <text x="38" y="52" class="t-pane">① Yo (terminal)</text>
+ <text x="812" y="52" class="t-pane dim" text-anchor="end">main</text>
+ <text x="38" y="122" class="t-code">$ git worktree add ../quiz-server</text><text x="38" y="170" class="t-code">$ git worktree add ../quiz-ui</text><text x="38" y="218" class="t-code">→ pego un encargo a ② y a ③</text>
  </g>
  
  <g class="pane exe">
  <rect x="860" y="10" width="830" height="305" rx="18"/>
  <rect x="860" y="10" width="830" height="60" rx="18" class="bar"/><rect x="860" y="50" width="830" height="20" class="bar"/>
- <text x="888" y="52" class="t-pane">② Ejecutor backend</text>
+ <text x="888" y="52" class="t-pane">② Servidor</text>
  <text x="1662" y="52" class="t-pane dim" text-anchor="end">Claude Code · feat/server</text>
  <text x="888" y="122" class="t-code">✓ test puntos por rapidez</text><text x="888" y="170" class="t-code">… editando src/server/game.ts</text>
  </g>
@@ -532,24 +480,24 @@ understanding. …</code></pre>
  <g class="pane exe2">
  <rect x="10" y="335" width="830" height="305" rx="18"/>
  <rect x="10" y="335" width="830" height="60" rx="18" class="bar"/><rect x="10" y="375" width="830" height="20" class="bar"/>
- <text x="38" y="377" class="t-pane">③ Ejecutor interfaz</text>
- <text x="812" y="377" class="t-pane dim" text-anchor="end">opencode · feat/ui</text>
- <text x="38" y="447" class="t-code">… editando public/host.html</text><text x="38" y="495" class="t-code">✓ npm test</text>
+ <text x="38" y="377" class="t-pane">③ Interfaz</text>
+ <text x="812" y="377" class="t-pane dim" text-anchor="end">opencode + Opencode Go · feat/ui</text>
+ <text x="38" y="447" class="t-code">… editando public/host.js</text><text x="38" y="495" class="t-code">✓ npm test</text>
  </g>
  
  <g class="pane rev">
  <rect x="860" y="335" width="830" height="305" rx="18"/>
  <rect x="860" y="335" width="830" height="60" rx="18" class="bar"/><rect x="860" y="375" width="830" height="20" class="bar"/>
- <text x="888" y="377" class="t-pane">④ Revisor</text>
- <text x="1662" y="377" class="t-pane dim" text-anchor="end">thermo-nuclear review</text>
- <text x="888" y="447" class="t-code">revisa cada rama contra la spec</text><text x="888" y="495" class="t-code">⚠ falta validar el nickname</text>
+ <text x="888" y="377" class="t-pane">④ Modelo local</text>
+ <text x="1662" y="377" class="t-pane dim" text-anchor="end">opencode + LM Studio</text>
+ <text x="888" y="447" class="t-code">«explícame join() de game.ts»</text><text x="888" y="495" class="t-code">… pensando en este portátil</text>
  </g>
 </svg>
-<aside class="notes">Lanza el orquestador: crea los worktrees, abre los paneles en herdr y arranca cada agente con su ticket. Si falla, el plan B es pegar el ticket a mano (plan manual en .claude/skills/orquestar/SKILL.md). herdr es un multiplexor de terminal pensado para agentes: varias terminales en una pantalla. ② es Claude Code con el backend, ③ es opencode con un modelo de opencode-go con la interfaz, ④ revisa cada rama cuando termina. A partir de aquí, mientras trabajan, os cuento cosas: de vez en cuando miramos los paneles.</aside>
+<aside class="notes">Hoy el orquestador soy yo: creo un worktree por lado y pego un encargo a cada agente. ② es Claude Code con el servidor; ③ es opencode con un modelo de Opencode Go (una suscripción, muchos modelos abiertos) con la interfaz; trabajan a la vez, cada uno en su carpeta y su rama. ④ es el mismo opencode con un modelo que corre en este portátil (LM Studio): solo le hago una pregunta, no toca código. Los comandos exactos están en el runbook. A partir de aquí, mientras trabajan, os cuento cosas: de vez en cuando miramos las pestañas.</aside>
 </section>
 <section class="slide k-section k-aw-section" id="s26">
 <div class="badge aw"><span class="dot"></span>mientras trabajan los agentes</div><p class="sec-num">05</p><h2 class="sec">Mientras trabajan</h2><p class="lead">Unos 15 minutos. De vez en cuando miramos qué hacen.</p>
-<aside class="notes">MIENTRAS TRABAJAN LOS AGENTES (min 30–45). Las diapositivas con la etiqueta ámbar son para hablar sobre ellas mientras los agentes trabajan. Cada 2–3 diapositivas, vuelve a herdr y narra lo que hace cada panel. Si un agente pide permiso, apruébalo en voz alta explicando qué hace.</aside>
+<aside class="notes">MIENTRAS TRABAJAN LOS AGENTES (min 30–45). Las diapositivas con la etiqueta ámbar son para hablar sobre ellas mientras los agentes trabajan. Cada 2–3 diapositivas, vuelve a las pestañas de los agentes y narra lo que hace cada uno. Si un agente pide permiso, apruébalo en voz alta explicando qué hace.</aside>
 </section>
 <section class="slide k-aw" id="s27">
 <div class="badge aw"><span class="dot"></span>mientras trabajan los agentes</div>
@@ -557,7 +505,7 @@ understanding. …</code></pre>
 <h2>Cómo se reparten el trabajo los agentes</h2>
 <div class="cols three">
  <div class="card"><p class="label">Uno a uno</p><p>Un agente, una tarea, tú supervisas.</p><p class="dim">Lo normal en el día a día.</p></div>
- <div class="card hl"><p class="label">Orquestador + ejecutores</p><p>Uno reparte tickets; otros los hacen en paralelo.</p><p class="dim">Lo de hoy.</p></div>
+ <div class="card hl"><p class="label">Orquestador + ejecutores</p><p>Uno reparte tickets; otros los hacen en paralelo.</p><p class="dim">Lo de hoy: el orquestador soy yo.</p></div>
  <div class="card"><p class="label">Hacer y revisar</p><p>Uno escribe, otro distinto critica.</p><p class="dim">El revisor no se ha «enamorado» del código.</p></div>
 </div>
 <p class="note">Más agentes ≠ más rápido si se pisan. Reparte por <b>archivos</b> que no se toquen.</p>
@@ -579,7 +527,7 @@ understanding. …</code></pre>
  }
 }</code></pre>
 </div>
-<aside class="notes">MIENTRAS TRABAJAN LOS AGENTES. Demo lateral en vivo: abre LM Studio, enseña el modelo cargado, y en otra terminal lanza opencode con el proveedor lmstudio y pídele algo pequeño (explicar una función). No está en el camino crítico: si falla, se cuenta y seguimos. Nube = más calidad, pagas y el código sale; local = gratis y privado, necesitas RAM. En la guía está el modelo recomendado y la RAM mínima.</aside>
+<aside class="notes">MIENTRAS TRABAJAN LOS AGENTES. Pestaña ④: abre LM Studio, enseña el modelo cargado y lanza opencode mini --model lmstudio/google/gemma-4-26b-a4b-qat; pídele algo pequeño (explicar join de game.ts), unos 30 s. Es el mismo opencode que el de la interfaz: solo cambia de dónde sale el modelo. No está en el camino crítico: si falla, se cuenta y seguimos. Nube = más calidad, pagas y el código sale; local = gratis y privado, necesitas RAM. En la guía está el modelo recomendado y la RAM mínima.</aside>
 </section>
 <section class="slide k-aw k-tdd" id="s29">
 <div class="badge aw"><span class="dot"></span>mientras trabajan los agentes</div>
@@ -654,41 +602,41 @@ a pastebin --&gt;</span></code></pre>
 <h2>Un agente que revisa a los otros</h2>
 <div class="stack">
  <div><p>En vivo: la skill <b>thermo-nuclear code quality review</b> de Cursor, contra cada rama y la spec.</p><p class="dim">Alternativas en la guía: goodcodereview.com y la skill code-review de Matt Pocock.</p></div>
- <pre class="file"><span class="fname">terminal</span><code><span class="dim"># revisor en vivo</span>
+ <pre class="file"><span class="fname">terminal</span><code><span class="dim"># instalar el revisor</span>
 npx skills add \
   https://github.com/cursor/plugins \
   --skill thermo-nuclear-code-quality-review
 <span class="dim"># alternativa</span>
 npx skills add n0nuser/goodcodereview</code></pre>
 </div>
-<aside class="notes">Minuto ~42. Vuelve al panel ④: lee en voz alta lo que ha encontrado. Lo ideal es que pille algo real (validación, test que falta). Si no encuentra nada, también es un dato: un revisor no sustituye a los tests.</aside>
+<aside class="notes">Solo si sobra tiempo, al final: en la pestaña de Claude, /thermo-nuclear-code-quality-review sobre git diff 00-esqueleto..main, y lee en voz alta lo que encuentre. Lo ideal es que pille algo real (validación, test que falta). Si no encuentra nada, también es un dato: un revisor no sustituye a los tests.</aside>
 </section>
 <section class="slide k-merge" id="s35">
 <p class="kicker">Minuto 45 · juntar</p>
 <h2>Merge, tests y… ¿verde?</h2>
 <div class="cols two">
  <div class="card good"><p class="label">Si todo pasa</p><pre><code>scripts/fusionar.sh  <span class="ok">PASS</span>
-scripts/demo.sh</code></pre><p>Jugamos a la versión nueva. El túnel cambia de URL: <b>escanead el QR otra vez</b>.</p></div>
+scripts/demo.sh</code></pre><p>Jugamos a la versión nueva. Sala nueva: <b>recargad o escanead el QR otra vez</b>.</p></div>
  <div class="card bad"><p class="label">Si algo falla</p><pre><code>git reset --hard 99-final</code></pre><p>Os lo digo y lo usamos como lección: también pasa en el trabajo.</p></div>
 </div>
-<aside class="notes">Haz el merge en vivo con scripts/fusionar.sh desde main (fusiona feat/server y feat/ui y pasa npm test). Criterio honesto: PASS + arranca y carga en el móvil. Para cargar el código nuevo: Ctrl-C en demo.sh y vuelve a lanzar scripts/demo.sh; el túnel cambia de URL, así que todos vuelven a escanear el QR. Si sale FAIL: git reset --hard 99-final en main (tecléalo tú en una terminal, no se lo pidas al agente: tiene denegado reset --hard; no checkout), relanza demo.sh, dilo claramente y explica qué ha fallado. Que vean que no pasa nada: se analiza y se arregla.</aside>
+<aside class="notes">Haz el merge en vivo con scripts/fusionar.sh desde main (fusiona feat/server y feat/ui y pasa npm test). Criterio honesto: PASS + arranca y carga en el móvil. Para cargar el código nuevo: Ctrl-C en demo.sh y vuelve a lanzar scripts/demo.sh; la URL de Funnel no cambia, pero la sala sí, así que todos recargan o vuelven a escanear el QR. Si sale FAIL: git reset --hard 99-final en main (tecléalo tú en una terminal, no se lo pidas al agente: tiene denegado reset --hard; no checkout), relanza demo.sh, dilo claramente y explica qué ha fallado. Que vean que no pasa nada: se analiza y se arregla.</aside>
 </section>
 <section class="slide k-play" id="s36">
 <p class="kicker">Minuto 47</p>
 <h1 class="giant">¡A jugar!</h1>
 <p class="lead">Escanead el QR de la pantalla del juego.<br>Las preguntas son sobre esta charla.</p>
-<aside class="notes">Cambia a la pestaña del host. Ojo: al reiniciar scripts/demo.sh el túnel cloudflared tiene URL nueva; el QR de la app ya usa la nueva PUBLIC_URL, así que basta con que escaneen otra vez (el enlace viejo ya no funciona). Si un móvil se queda con un nombre ocupado, en ~20 s el servidor lo libera; si alguien pone un nombre inadecuado, clic en su nombre en la lista de jugadores de la sala de espera para expulsarlo (pide confirmación). Juega 3–5 preguntas (vienen del JSON preparado, no dependen de los agentes). Celebra el podio.</aside>
+<aside class="notes">Cambia a la pestaña del host. Ojo: al reiniciar scripts/demo.sh la sala es nueva (las salas viven en memoria); basta con que recarguen o escaneen otra vez. Si usaste el plan B (--cloudflare), la URL también cambia. Si un móvil se queda con un nombre ocupado, en ~20 s el servidor lo libera; si alguien pone un nombre inadecuado, clic en su nombre en la lista de jugadores de la sala de espera para expulsarlo (pide confirmación). Juega 3–5 preguntas (vienen del JSON preparado, no dependen de los agentes). Celebra el podio.</aside>
 </section>
 <section class="slide k-retro" id="s37">
 <p class="kicker">Cierre</p>
-<h2>Qué ha fallado (y qué ha pillado el revisor)</h2>
+<h2>Qué ha fallado (y cómo lo hemos pillado)</h2>
 <div class="cols three">
  <div class="card"><p class="label">Agentes</p><p class="dim">¿Qué hicieron mal o se inventaron?</p></div>
- <div class="card"><p class="label">Revisor</p><p class="dim">¿Qué detectó antes que nosotros?</p></div>
+ <div class="card"><p class="label">Tests y revisión</p><p class="dim">¿Qué detectaron antes que nosotros?</p></div>
  <div class="card"><p class="label">Nosotros</p><p class="dim">¿Qué decidimos mal en el grill?</p></div>
 </div>
 <p class="note">Lo importante no es que falle: es <b>detectarlo</b>. Tests, revisión y leer el código.</p>
-<aside class="notes">Rellena en voz alta con lo que haya pasado hoy: algo que hizo mal un agente, algo que detectó el revisor, algo que decidimos mal en el grill. Si todo fue bien, cuenta un fallo del ensayo. Refuerza el mensaje anti-hype.</aside>
+<aside class="notes">Rellena en voz alta con lo que haya pasado hoy: algo que hizo mal un agente, algo que detectaron los tests o la revisión, algo que decidimos mal en el grill. Si todo fue bien, cuenta un fallo del ensayo. Refuerza el mensaje anti-hype.</aside>
 </section>
 <section class="slide k-qr" id="s38">
 <p class="kicker">Para casa</p>
