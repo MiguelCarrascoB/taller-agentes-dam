@@ -13,7 +13,13 @@ npm test                         # debe pasar antes de tocar nada
 npm start                        # abre http://localhost:3000 (pantalla del profesor)
 ```
 
-Para jugar con el móvil, abre en el móvil la dirección de tu ordenador en la red local (o usa `scripts/demo.sh`, que abre un túnel público con `cloudflared`; instalación en <https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/>). `docs/mejoras-posibles.md` trae el menú de mejoras de clase. `99-final` es la versión que dejaron los agentes: úsala para comparar, no para copiar.
+Para jugar con el móvil hay tres opciones:
+
+- Mismo wifi: `scripts/demo.sh --lan` y abre en el móvil la dirección de tu ordenador en la red local.
+- Túnel público: `scripts/demo.sh --cloudflare`, con `cloudflared`. Instalación en <https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/>.
+- `scripts/demo.sh` sin opciones: usa Tailscale Funnel, que necesita Tailscale con Funnel activado (<https://tailscale.com/kb/1223/funnel>).
+
+Con Cloudflare WARP conectado no funciona ningún túnel. `docs/mejoras-posibles.md` trae el menú de mejoras de clase. `99-final` es la versión que dejaron los agentes: úsala para comparar, no para copiar.
 
 Cómo se juega: el profesor abre `/` (código de sala y QR) y cada móvil entra en `/play` con un nombre de hasta 16 caracteres. Si recargas la página o se corta la conexión, vuelves con el mismo nombre y los mismos puntos: el móvil guarda un `playerToken` en `localStorage` y solo ese navegador puede recuperar el nombre (desde otro sale «Ese nombre ya está en uso»). Si un móvil se bloquea sin cerrar la conexión, el servidor lo detecta con un ping cada 10 s y libera el nombre en unos 20 s. En la sala de espera, el profesor puede hacer clic en un nombre para **expulsar** a ese jugador (pide confirmación): su móvil muestra «Has sido expulsado» y ese nombre ya no puede volver a esa sala.
 
