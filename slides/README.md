@@ -34,4 +34,4 @@ Con `N` las notas aparecen en un panel abajo **y se proyectan**: úsalo solo mie
   node -e "require('qrcode').toString(process.argv[1],{type:'svg',margin:2}).then(console.log)" "https://github.com/MiguelCarrascoB/taller-agentes-dam"
   ```
 
-- El QR para **jugar** no está en las diapositivas: lo muestra la propia app Quizzo, porque la URL del túnel de cloudflared (`PUBLIC_URL`) cambia en cada arranque.
+- El QR para **jugar** no está en las diapositivas: lo muestra la propia app Quizzo, porque la dirección depende de cómo se arranque la app: `PUBLIC_URL` si se indica o, si no, la IP del ordenador en la red local.

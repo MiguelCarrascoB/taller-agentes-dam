@@ -6,7 +6,6 @@ Cada término en una línea, por orden alfabético. Los números remiten al cap�
 - **AGENTS.md**: archivo en la raíz del proyecto que el agente lee siempre al empezar: cómo se ejecuta, qué hay en cada carpeta y qué reglas no se rompen. Claude Code lo llama `CLAUDE.md`. [3](guia/03-contexto-agents-md-y-skills.md)
 - **API**: forma acordada de pedirle algo a un programa, sin saber cómo funciona por dentro (el camarero que lleva tu pedido a la cocina).
 - **Bucle del agente**: ciclo «el modelo decide, el harness ejecuta, el resultado vuelve al contexto». [1](guia/01-que-es-un-harness.md)
-- **Cloudflared (túnel)**: programa que da a tu ordenador una dirección pública temporal para que los móviles entren desde fuera de tu red.
 - **Contrato**: acuerdo escrito sobre el formato de los mensajes entre dos partes (en Quizzo, `src/shared/protocol.ts`). Se fija antes de repartir el trabajo. [5](guia/05-agentes-en-paralelo.md)
 - **Ejecutor**: agente que resuelve tickets concretos en su worktree. [5](guia/05-agentes-en-paralelo.md)
 - **Grill (`grill-me`)**: skill en la que el agente te interroga, una pregunta cada vez, hasta aclarar el plan. [4](guia/04-pipeline-grill-spec-tickets-tdd.md)
@@ -37,6 +36,7 @@ Cada término en una línea, por orden alfabético. Los números remiten al cap�
 - **Ticket**: tarea pequeña y comprobable, con objetivo, archivos permitidos, criterio de aceptación y lo que no hay que tocar. [4](guia/04-pipeline-grill-spec-tickets-tdd.md)
 - **tmux**: multiplexor de terminal clásico para tener varios paneles y sesiones persistentes. [5](guia/05-agentes-en-paralelo.md)
 - **Token**: trozo de texto («sílaba») con el que lee y cobra el modelo. [1](guia/01-que-es-un-harness.md)
+- **Túnel**: servicio que da a tu ordenador una dirección pública para que los móviles entren desde fuera de tu red. Quizzo la usa en el QR si arrancas con `PUBLIC_URL`. [7](guia/07-ejercicios.md)
 - **Ventana de contexto**: lo que el modelo puede ver a la vez (mensajes, archivos, resultados). Si se llena, lo viejo se pierde. [1](guia/01-que-es-un-harness.md)
 - **WebSocket**: conexión que se queda abierta y por la que ambas partes hablan cuando quieren, como una llamada de teléfono (frente a HTTP, que son cartas).
 - **Worktree**: una rama de git en otra carpeta, para que cada agente tenga la suya. [5](guia/05-agentes-en-paralelo.md)

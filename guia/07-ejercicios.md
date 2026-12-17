@@ -13,13 +13,14 @@ npm test                         # debe pasar antes de tocar nada
 npm start                        # abre http://localhost:3000 (pantalla del profesor)
 ```
 
-Para jugar con el móvil hay tres opciones:
+Para jugar con el móvil, conéctalo **a la misma wifi** que el ordenador. `npm start` detecta la IP de tu ordenador en la red local, así que el QR de la pantalla del profesor ya apunta a `http://<tu-ip>:3000/play`. Si el móvil no carga la página:
 
-- Mismo wifi: `scripts/demo.sh --lan` y abre en el móvil la dirección de tu ordenador en la red local.
-- Túnel público: `scripts/demo.sh --cloudflare`, con `cloudflared`. Instalación en <https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/>.
-- `scripts/demo.sh` sin opciones: usa Tailscale Funnel, que necesita Tailscale con Funnel activado (<https://tailscale.com/kb/1223/funnel>).
+- Revisa que el cortafuegos del ordenador deje entrar conexiones al puerto 3000.
+- Ten en cuenta que algunas redes (de invitados, de centros) aíslan los dispositivos entre sí.
 
-Con Cloudflare WARP conectado no funciona ningún túnel. `docs/mejoras-posibles.md` trae el menú de mejoras de clase. `99-final` es la versión que dejaron los agentes: úsala para comparar, no para copiar.
+Para que entren móviles desde fuera de tu red necesitas un túnel: cualquier servicio que dé una URL pública HTTPS a `localhost:3000`. Arranca entonces con `PUBLIC_URL=https://tu-url npm start` (en PowerShell: `$env:PUBLIC_URL="https://tu-url"; npm start`) para que el QR use esa URL.
+
+`docs/mejoras-posibles.md` trae el menú de mejoras de clase. La etiqueta `99-final` es una versión terminada por agentes: úsala para comparar, no para copiar.
 
 Cómo se juega: el profesor abre `/` (código de sala y QR) y cada móvil entra en `/play` con un nombre de hasta 16 caracteres. Si recargas la página o se corta la conexión, vuelves con el mismo nombre y los mismos puntos: el móvil guarda un `playerToken` en `localStorage` y solo ese navegador puede recuperar el nombre (desde otro sale «Ese nombre ya está en uso»). Si un móvil se bloquea sin cerrar la conexión, el servidor lo detecta con un ping cada 10 s y libera el nombre en unos 20 s. En la sala de espera, el profesor puede hacer clic en un nombre para **expulsar** a ese jugador (pide confirmación): su móvil muestra «Has sido expulsado» y ese nombre ya no puede volver a esa sala.
 
