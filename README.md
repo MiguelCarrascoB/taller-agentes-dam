@@ -3,7 +3,7 @@
 Guía para seguir en casa después del taller de 60 minutos para 2º de DAM. Aquí está por escrito, y con más detalle, lo que vimos en clase. No hace falta haber estado: puedes empezar desde cero.
 
 - Diapositivas de la clase: <https://miguelcarrascob.github.io/taller-agentes-dam/slides/>
-- App de ejemplo (la que construyeron los agentes en clase): <https://github.com/MiguelCarrascoB/quiz-en-vivo> (Quizzo, un quiz en directo con Node y TypeScript). El repositorio se hace público después de la clase.
+- App de ejemplo (la que construyeron los agentes en clase): <https://github.com/MiguelCarrascoB/quiz-en-vivo> (Quizzo, un quiz en directo con Node y TypeScript). Las etiquetas `00-esqueleto`, `01-spec`, `02-contrato` y `99-final` marcan cada paso.
 
 ## Qué vas a aprender
 
