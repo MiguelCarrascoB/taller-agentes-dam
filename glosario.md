@@ -5,6 +5,7 @@ Cada término en una línea, por orden alfabético. Los números remiten al cap�
 - **Agente**: modelo que, dentro de un bucle, pide acciones (leer, editar, ejecutar) hasta terminar una tarea. [1](guia/01-que-es-un-harness.md)
 - **AGENTS.md**: archivo en la raíz del proyecto que el agente lee siempre al empezar: cómo se ejecuta, qué hay en cada carpeta y qué reglas no se rompen. Claude Code lo llama `CLAUDE.md`. [3](guia/03-contexto-agents-md-y-skills.md)
 - **API**: forma acordada de pedirle algo a un programa, sin saber cómo funciona por dentro (el camarero que lleva tu pedido a la cocina).
+- **Asesor (advisor)**: agente con un modelo grande al que otro agente consulta en los momentos clave; da consejo pero no toca código. [5](guia/05-agentes-en-paralelo.md)
 - **Bucle del agente**: ciclo «el modelo decide, el harness ejecuta, el resultado vuelve al contexto». [1](guia/01-que-es-un-harness.md)
 - **Contrato**: acuerdo escrito sobre el formato de los mensajes entre dos partes (en Quizzo, `src/shared/protocol.ts`). Se fija antes de repartir el trabajo. [5](guia/05-agentes-en-paralelo.md)
 - **Ejecutor**: agente que resuelve tickets concretos en su worktree. [5](guia/05-agentes-en-paralelo.md)
@@ -19,6 +20,7 @@ Cada término en una línea, por orden alfabético. Los números remiten al cap�
 - **Local vs nube**: dónde corre el modelo. En la nube sale tu código; en local, no, a cambio de menos potencia. [1](guia/01-que-es-un-harness.md)
 - **Merge**: juntar los cambios de una rama en otra. [5](guia/05-agentes-en-paralelo.md)
 - **Modelo**: ver LLM.
+- **Modelos por niveles**: usar un modelo grande y caro para pensar y decidir, y modelos pequeños y baratos para el trabajo repetitivo. [5](guia/05-agentes-en-paralelo.md)
 - **opencode**: harness de código abierto que funciona con muchos modelos distintos. [2](guia/02-instalacion.md)
 - **opencode-go**: suscripción barata de opencode con modelos de código ya probados. [2](guia/02-instalacion.md)
 - **Orquestador**: persona o agente que reparte tickets a los ejecutores y coordina (en clase, el profesor). [5](guia/05-agentes-en-paralelo.md)
@@ -31,6 +33,7 @@ Cada término en una línea, por orden alfabético. Los números remiten al cap�
 - **Secretos**: claves de API y contraseñas. Van en `.env`, que está en `.gitignore`; nunca en el repositorio. [6](guia/06-revision-de-codigo.md)
 - **Skill**: carpeta con un `SKILL.md` (nombre, cuándo usarla, pasos) que entra en el contexto solo cuando hace falta. [3](guia/03-contexto-agents-md-y-skills.md)
 - **Spec**: especificación: lo decidido, por escrito (qué se construye, qué no, qué es «hecho»). [4](guia/04-pipeline-grill-spec-tickets-tdd.md)
+- **Trabajador (worker)**: agente, normalmente con un modelo pequeño, que hace un trozo de trabajo que le encarga el orquestador y le devuelve un resumen. [5](guia/05-agentes-en-paralelo.md)
 - **TDD**: desarrollo guiado por tests: primero un test que falla (rojo), luego el código mínimo (verde), luego se mejora. [4](guia/04-pipeline-grill-spec-tickets-tdd.md)
 - **Test automático**: código que comprueba que otro código hace lo que debe; la red de seguridad del agente. [4](guia/04-pipeline-grill-spec-tickets-tdd.md)
 - **Ticket**: tarea pequeña y comprobable, con objetivo, archivos permitidos, criterio de aceptación y lo que no hay que tocar. [4](guia/04-pipeline-grill-spec-tickets-tdd.md)

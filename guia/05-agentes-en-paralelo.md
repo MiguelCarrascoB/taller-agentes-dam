@@ -2,6 +2,19 @@
 
 Con tareas pequeñas e independientes ([capítulo 4](04-pipeline-grill-spec-tickets-tdd.md)), varios agentes pueden trabajar a la vez. En clase: el **orquestador** fue el profesor (repartió a mano), dos **ejecutores** (Claude Code y opencode) y, al final, un **revisor**. Aquí está cómo se monta.
 
+## Patrones de orquestación (y modelos por niveles)
+
+No todos los agentes tienen que usar el mismo modelo. Los modelos grandes (Opus, por ejemplo) razonan mejor pero son caros y lentos; los pequeños (Haiku, los modelos «flash» de opencode-go) son baratos y rápidos. Lo habitual es combinarlos. Cuatro formas de repartir el trabajo:
+
+| Patrón | Cómo funciona | Modelos |
+|---|---|---|
+| **Orquestador + trabajadores** | Un agente entiende la tarea, la parte en tickets y los reparte; cada trabajador hace su trozo con el contexto limpio y devuelve un resumen. El orquestador nunca lee todo el código. | Orquestador grande; trabajadores pequeños |
+| **Ejecutor + asesor** | Un agente hace todo el trabajo y, en los momentos clave (antes de empezar, cuando se atasca, antes de dar algo por terminado), consulta a otro que ve la conversación entera y le da consejo. El asesor no toca código. Claude Code lo trae como herramienta `advisor`. | Ejecutor medio; asesor grande, usado pocas veces |
+| **Hacer y revisar** | Uno escribe, otro distinto lee el diff y comenta, en bucle hasta que tests y revisión están de acuerdo ([capítulo 6](06-revision-de-codigo.md)). | Mejor si el revisor es otro modelo, o al menos otra sesión |
+| **Cadena de especialistas** | El pipeline del [capítulo 4](04-pipeline-grill-spec-tickets-tdd.md) con un agente nuevo en cada paso. Se pasan un archivo (`spec.md`, `tickets/*.md`), no la conversación. | Grande para pensar (grill, spec); barato para implementar un ticket concreto |
+
+En clase usamos el primero con una persona de orquestador (el profesor) y, al final, el tercero con un agente revisor.
+
 ## Regla 1: el contrato primero
 
 Los dos agentes (servidor y pantalla) se hablan con mensajes. Antes de repartir, **una sola persona o agente** (el orquestador) amplía `src/shared/protocol.ts` en `main` y lo sube. Después los ejecutores lo **leen y no lo editan**. Si un ejecutor necesita cambiarlo, avisa al orquestador. Sin esto, cada uno se inventa el formato y al juntar no encaja.
@@ -75,7 +88,7 @@ En clase lo hicimos a mano, con los comandos de la sección de git: dos `git wor
 
 ## Extra: el script `orquestar`
 
-El repositorio `quiz-en-vivo` trae también una versión automática, que no usamos en clase porque necesita el servidor clásico de herdr: la la skill `orquestar` (`.claude/skills/orquestar/SKILL.md`), que ejecuta `scripts/orquestar.sh`. Hay que lanzarlo **dentro de un panel de herdr**, desde `main`, con el árbol limpio, `docs/spec.md` y los tickets ya con commit y `node_modules` instalado. Lo que hace, en orden:
+El repositorio `quiz-en-vivo` trae también una versión automática, que no usamos en clase porque necesita el servidor clásico de herdr: la skill `orquestar` (`.claude/skills/orquestar/SKILL.md`), que ejecuta `scripts/orquestar.sh`. Hay que lanzarlo **dentro de un panel de herdr**, desde `main`, con el árbol limpio, `docs/spec.md` y los tickets ya con commit y `node_modules` instalado. Lo que hace, en orden:
 
 1. Comprueba esos requisitos (herdr, `jq`, rama `main`, sin cambios sin commit, `docs/spec.md`, `node_modules`) y que hay tickets `docs/tickets/server-*.md` y/o `docs/tickets/ui-*.md`. Si solo hay de un lado, arranca solo ese ejecutor. Si ya existen `../quiz-server`, `../quiz-ui` o las ramas `feat/*` de una ejecución anterior, se niega a seguir.
 2. Crea los worktrees `../quiz-server` (rama `feat/server`) y `../quiz-ui` (rama `feat/ui`) desde `main`, con `node_modules` enlazado al de `main`.
