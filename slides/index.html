@@ -136,6 +136,7 @@ aside.notes{display:none}
 .node.big{fill:rgba(200,160,255,.13);stroke:#c8a0ff}.node.mid{fill:rgba(127,180,255,.12);stroke:var(--accent2)}.node.small{fill:rgba(62,230,193,.10);stroke:var(--accent)}.node.dash{stroke-dasharray:12 10}
 .t-big{fill:#c8a0ff!important}.t-mid{fill:var(--accent2)!important}.t-small-tier{fill:var(--accent)!important}
 .tiers{display:flex;gap:40px;justify-content:center;font:600 30px var(--mono)}.tiers span::before{content:"";display:inline-block;width:22px;height:22px;border-radius:6px;margin-right:12px;vertical-align:-2px;border:3px solid currentColor}
+.cols.halves{gap:30px;align-items:center}svg.diagram.half{overflow:hidden;max-height:560px}
 .tiers .tb{color:#c8a0ff}.tiers .tm{color:var(--accent2)}.tiers .ts{color:var(--accent)}
 
 
@@ -177,6 +178,7 @@ aside.notes{display:none}
  .qr-card{width:100%;max-width:320px;padding:12px 12px 16px;border-radius:16px}.qr-card .qr svg{width:100%;height:auto}
  .qr-card figcaption{font-size:15px}.qr-card figcaption span{font-size:12px}
  [style*="font-size:30px"]{font-size:15px!important}[style*="font-size:24px"]{font-size:13px!important}
+ .tiers{flex-wrap:wrap;gap:8px 18px;font-size:13px;justify-content:flex-start}.tiers span::before{width:12px;height:12px;border-width:2px;margin-right:6px;border-radius:3px}
  #notes,#progress{display:none!important}
 }
 </style>
@@ -508,7 +510,8 @@ understanding. …</code></pre>
 <div class="badge aw"><span class="dot"></span>mientras trabajan los agentes</div>
 <p class="kicker">Patrones de orquestación · 1/2</p>
 <h2>Por niveles: el caro piensa, el barato hace</h2>
-<svg class="diagram" viewBox="0 0 1700 600" style="max-height:560px" role="img" aria-label="Orquestador con modelo grande que reparte a trabajadores con modelos baratos; y ejecutor que consulta a un asesor">
+<div class="cols two halves">
+<svg class="diagram half" viewBox="0 0 835 600" role="img" aria-label="Orquestador con modelo grande que reparte a trabajadores con modelos baratos">
  <defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fg-dim)"/></marker><marker id="oah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
  <rect x="10" y="10" width="815" height="580" rx="30" class="frame"/>
  <text x="44" y="62" class="t-label">① ORQUESTADOR + TRABAJADORES</text>
@@ -537,6 +540,36 @@ understanding. …</code></pre>
  <text x="1087" y="414" class="t-small" text-anchor="end">edita y prueba</text>
  <rect x="915" y="458" width="415" height="112" rx="22" class="node tools"/><text x="1122.5" y="508" class="t-node" text-anchor="middle">Código + tests</text><text x="1122.5" y="554" class="t-sub " text-anchor="middle">hace todo el trabajo</text>
 </svg>
+<svg class="diagram half" viewBox="865 0 835 600" role="img" aria-label="Ejecutor con modelo medio que consulta a un asesor con modelo grande">
+ <defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fg-dim)"/></marker><marker id="oah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+ <rect x="10" y="10" width="815" height="580" rx="30" class="frame"/>
+ <text x="44" y="62" class="t-label">① ORQUESTADOR + TRABAJADORES</text>
+ <rect x="330" y="80" width="175" height="72" rx="22" class="node you"/><text x="417.5" y="131" class="t-node" text-anchor="middle">Tú</text>
+ <path d="M400 156 L400 230" class="arrow hot" marker-end="url(#oah)"/><path d="M434 230 L434 156" class="arrow" marker-end="url(#oa)"/>
+ <text x="452" y="203" class="t-small">encargo ↓ resumen ↑</text>
+ <rect x="215" y="236" width="405" height="116" rx="22" class="node big"/><text x="417.5" y="288" class="t-node" text-anchor="middle">Orquestador</text><text x="417.5" y="334" class="t-sub t-big" text-anchor="middle">modelo grande · Opus</text>
+ <path d="M290.92375098699665 354.05756708815346 L190.92375098699662 430.05756708815346" class="arrow hot" marker-end="url(#oah)"/><path d="M209.07624901300338 453.94243291184654 L309.07624901300335 377.94243291184654" class="arrow" marker-end="url(#oa)"/><path d="M400 358 L400 452" class="arrow hot" marker-end="url(#oah)"/><path d="M434 452 L434 358" class="arrow" marker-end="url(#oa)"/><path d="M525.9237509869967 377.94243291184654 L625.9237509869967 453.94243291184654" class="arrow hot" marker-end="url(#oah)"/><path d="M644.0762490130033 430.05756708815346 L544.0762490130033 354.05756708815346" class="arrow" marker-end="url(#oa)"/>
+ <rect x="45" y="458" width="235" height="112" rx="22" class="node small"/><text x="162.5" y="508" class="t-node" text-anchor="middle">Worker</text><text x="162.5" y="554" class="t-sub t-small-tier" text-anchor="middle">Haiku · flash</text>
+ <rect x="300" y="458" width="235" height="112" rx="22" class="node small"/><text x="417.5" y="508" class="t-node" text-anchor="middle">Worker</text><text x="417.5" y="554" class="t-sub t-small-tier" text-anchor="middle">Haiku · flash</text>
+ <rect x="555" y="458" width="235" height="112" rx="22" class="node small"/><text x="672.5" y="508" class="t-node" text-anchor="middle">Worker</text><text x="672.5" y="554" class="t-sub t-small-tier" text-anchor="middle">Haiku · flash</text>
+ <text x="60" y="400" class="t-small">tickets ↓</text><text x="790" y="400" class="t-small" text-anchor="end">↑ resultados</text>
+
+ <rect x="875" y="10" width="815" height="580" rx="30" class="frame"/>
+ <text x="909" y="62" class="t-label">② EJECUTOR + ASESOR</text>
+ <rect x="1035" y="80" width="175" height="72" rx="22" class="node you"/><text x="1122.5" y="131" class="t-node" text-anchor="middle">Tú</text>
+ <path d="M1105 156 L1105 230" class="arrow hot" marker-end="url(#oah)"/><path d="M1139 230 L1139 156" class="arrow" marker-end="url(#oa)"/>
+ <rect x="915" y="236" width="415" height="116" rx="22" class="node mid"/><text x="1122.5" y="288" class="t-node" text-anchor="middle">Ejecutor</text><text x="1122.5" y="334" class="t-sub t-mid" text-anchor="middle">modelo medio · Sonnet</text>
+ <rect x="1420" y="236" width="240" height="116" rx="22" class="node big dash"/><text x="1540" y="288" class="t-node" text-anchor="middle">Asesor</text><text x="1540" y="334" class="t-sub t-big" text-anchor="middle">Opus</text>
+ <path d="M1336 270 L1414 270" class="arrow hot" marker-end="url(#oah)"/><path d="M1414 318 L1336 318" class="arrow" marker-end="url(#oa)"/>
+ <text x="1375" y="226" class="t-small" text-anchor="middle">¿voy bien?</text>
+ <text x="1375" y="395" class="t-small" text-anchor="middle">consejo</text>
+ <text x="1540" y="460" class="t-small" text-anchor="middle">no toca código,</text>
+ <text x="1540" y="497" class="t-small" text-anchor="middle">solo opina</text>
+ <path d="M1105 358 L1105 452" class="arrow hot" marker-end="url(#oah)"/><path d="M1139 452 L1139 358" class="arrow" marker-end="url(#oa)"/>
+ <text x="1087" y="414" class="t-small" text-anchor="end">edita y prueba</text>
+ <rect x="915" y="458" width="415" height="112" rx="22" class="node tools"/><text x="1122.5" y="508" class="t-node" text-anchor="middle">Código + tests</text><text x="1122.5" y="554" class="t-sub " text-anchor="middle">hace todo el trabajo</text>
+</svg>
+</div>
 <p class="tiers"><span class="tb">grande · caro · piensa</span><span class="tm">medio · equilibrado</span><span class="ts">pequeño · barato · rápido</span></p>
 <aside class="notes">MIENTRAS TRABAJAN LOS AGENTES. No todos los agentes usan el mismo modelo. ① Orquestador + trabajadores: un modelo grande (Opus) entiende la tarea, la parte en tickets y los reparte; los trabajadores son modelos pequeños y baratos (Haiku, modelos flash de Opencode Go) que hacen cada uno su trozo con el contexto limpio y devuelven un resumen. El orquestador nunca lee todo el código: solo resúmenes. Hoy el orquestador soy yo. ② Ejecutor + asesor: al revés. Un modelo medio (Sonnet) hace todo el trabajo, y en los momentos clave (antes de empezar, cuando se atasca, antes de dar por terminado) consulta a un modelo grande que ve toda la conversación y le da consejo, pero no toca código. Pagas el modelo caro solo unas pocas veces. Claude Code lo trae como herramienta «advisor».</aside>
 </section>
@@ -544,7 +577,8 @@ understanding. …</code></pre>
 <div class="badge aw"><span class="dot"></span>mientras trabajan los agentes</div>
 <p class="kicker">Patrones de orquestación · 2/2</p>
 <h2>Revisar y encadenar</h2>
-<svg class="diagram" viewBox="0 0 1700 600" style="max-height:560px" role="img" aria-label="Un agente escribe y otro distinto revisa en bucle; y una cadena de agentes especialistas que se pasan archivos">
+<div class="cols two halves">
+<svg class="diagram half" viewBox="0 0 835 600" role="img" aria-label="Un agente escribe y otro distinto revisa en bucle">
  <defs><marker id="ob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fg-dim)"/></marker><marker id="obh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
  <rect x="10" y="10" width="815" height="580" rx="30" class="frame"/>
  <text x="44" y="62" class="t-label">③ HACER Y REVISAR</text>
@@ -569,6 +603,32 @@ understanding. …</code></pre>
  <text x="1230" y="337" class="t-small">→ tickets/*.md</text>
  <text x="1230" y="471" class="t-small">→ un ticket cada vez</text>
 </svg>
+<svg class="diagram half" viewBox="865 0 835 600" role="img" aria-label="Cadena de agentes especialistas que se pasan archivos">
+ <defs><marker id="ob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fg-dim)"/></marker><marker id="obh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+ <rect x="10" y="10" width="815" height="580" rx="30" class="frame"/>
+ <text x="44" y="62" class="t-label">③ HACER Y REVISAR</text>
+ <rect x="45" y="150" width="310" height="120" rx="22" class="node mid"/><text x="200" y="204" class="t-node" text-anchor="middle">Escritor</text><text x="200" y="250" class="t-sub t-mid" text-anchor="middle">Claude Code</text>
+ <rect x="480" y="150" width="310" height="120" rx="22" class="node review"/><text x="635" y="204" class="t-node" text-anchor="middle">Revisor</text><text x="635" y="250" class="t-sub " text-anchor="middle">otro modelo</text>
+ <rect x="262" y="400" width="310" height="120" rx="22" class="node tools"/><text x="417" y="454" class="t-node" text-anchor="middle">Código</text><text x="417" y="500" class="t-sub " text-anchor="middle">diff + tests</text>
+ <path d="M200 276 L300 394" class="arrow hot" marker-end="url(#obh)"/><text x="170" y="350" class="t-small" text-anchor="middle">escribe</text>
+ <path d="M535 394 L635 276" class="arrow hot" marker-end="url(#obh)"/><text x="680" y="350" class="t-small" text-anchor="middle">lee el diff</text>
+ <path d="M474 210 L361 210" class="arrow hot" marker-end="url(#obh)"/><text x="417" y="140" class="t-small" text-anchor="middle">comentarios</text>
+ <text x="417" y="330" class="t-loop" text-anchor="middle" style="font-size:46px">↻</text>
+ <text x="417" y="565" class="t-small" text-anchor="middle">hasta que tests y revisión dicen OK</text>
+
+ <rect x="875" y="10" width="815" height="580" rx="30" class="frame"/>
+ <text x="909" y="62" class="t-label">④ CADENA DE ESPECIALISTAS</text>
+ <rect x="925" y="86" width="280" height="76" rx="22" class="node big"/><text x="1065" y="139" class="t-node" text-anchor="middle">Grill</text><rect x="925" y="220" width="280" height="76" rx="22" class="node big"/><text x="1065" y="273" class="t-node" text-anchor="middle">Spec</text><rect x="925" y="354" width="280" height="76" rx="22" class="node mid"/><text x="1065" y="407" class="t-node" text-anchor="middle">Tickets</text><rect x="925" y="488" width="280" height="76" rx="22" class="node small"/><text x="1065" y="541" class="t-node" text-anchor="middle">Código</text>
+ <path d="M1065 166 L1065 216" class="arrow hot" marker-end="url(#obh)"/><path d="M1065 300 L1065 350" class="arrow hot" marker-end="url(#obh)"/><path d="M1065 434 L1065 484" class="arrow hot" marker-end="url(#obh)"/>
+ <text x="1230" y="136" class="t-sub t-big">modelo grande</text>
+ <text x="1230" y="270" class="t-sub t-big">modelo grande</text>
+ <text x="1230" y="404" class="t-sub t-mid">modelo medio</text>
+ <text x="1230" y="538" class="t-sub t-small-tier">modelo barato</text>
+ <text x="1230" y="203" class="t-small">→ spec.md</text>
+ <text x="1230" y="337" class="t-small">→ tickets/*.md</text>
+ <text x="1230" y="471" class="t-small">→ un ticket cada vez</text>
+</svg>
+</div>
 <p class="note">Más agentes ≠ más rápido si se pisan. Reparte por <b>archivos</b> que no se toquen.</p>
 <aside class="notes">③ Hacer y revisar: uno escribe, otro distinto critica el diff. Mejor si es otro modelo o al menos otra sesión: el revisor no se ha «enamorado» del código. Lo veremos en la diapositiva de revisión. ④ Cadena de especialistas: es el pipeline de antes (grill → spec → tickets → código), pero cada paso con un agente nuevo y su contexto limpio. No se pasan la conversación, se pasan un archivo. Y cada paso usa el modelo que le toca: pensar el diseño con el grande, implementar un ticket concreto con uno barato. Paralelo solo merece la pena si las tareas son independientes: por eso el contrato y el «no toques» del ticket. Mira los paneles al acabar esta diapositiva.</aside>
 </section>
