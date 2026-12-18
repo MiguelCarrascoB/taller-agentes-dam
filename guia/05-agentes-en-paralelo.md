@@ -84,8 +84,7 @@ En clase, una pestaña por cosa: Claude en `main` (grill, spec, tickets, contrat
 
 ## En clase: repartir a mano
 
-En clase lo hicimos a mano, con los comandos de la sección de git: dos `git worktree add` (con `node_modules` enlazado al de `main`), `claude --permission-mode acceptEdits` en `../quiz-server` y `opencode` en `../quiz-ui`, el mismo encargo pegado en cada uno (leer `AGENTS.md` y `docs/spec.md`, resolver sus tickets, tocar solo su área, `npm test`, commits pequeños y terminar con **`LISTO`**) y, cuando los dos acabaron, `scripts/fusionar.sh`. Los comandos exactos están en `DEMO-RUNBOOK.md` de `quiz-en-vivo`.
-
+En clase lo hicimos a mano, con los comandos de la sección de git: dos `git worktree add` (con `node_modules` enlazado al de `main`), `claude --permission-mode acceptEdits` en `../quiz-server` y `opencode` en `../quiz-ui`, el mismo encargo pegado en cada uno (leer `AGENTS.md` y `docs/spec.md`, resolver sus tickets, tocar solo su área, `npm test`, commits pequeños y terminar con **`LISTO`**) y, cuando los dos acabaron, `scripts/fusionar.sh`.
 ## Extra: el script `orquestar`
 
 El repositorio `quiz-en-vivo` trae también una versión automática, que no usamos en clase porque necesita el servidor clásico de herdr: la skill `orquestar` (`.claude/skills/orquestar/SKILL.md`), que ejecuta `scripts/orquestar.sh`. Hay que lanzarlo **dentro de un panel de herdr**, desde `main`, con el árbol limpio, `docs/spec.md` y los tickets ya con commit y `node_modules` instalado. Lo que hace, en orden:
